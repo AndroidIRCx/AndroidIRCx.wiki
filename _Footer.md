@@ -1,5 +1,3 @@
----
-
 **AndroidIRCX** — Modern IRC client with IRCv3, ZNC support and end-to-end encryption.  
 
 🔗 Website: https://androidircx.com  
