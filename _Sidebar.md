@@ -1,4 +1,4 @@
-## Pages
+### AndroidIRCX Wiki
 
 - [Getting Started](Getting-Started)
 - [Networks and Servers](Networks-and-Servers)
