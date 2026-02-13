@@ -22,6 +22,7 @@ Welcome to the AndroidIRCX user wiki. This wiki focuses on how to use the app.
 ### Advanced Features
 - [SASL EXTERNAL Certificates](SASL-EXTERNAL-Certificates) - Certificate authentication
 - [Commands and Scripting](Commands-and-Scripting) - Slash commands, aliases, and scripts
+- [Scripting](Scripting) - Script hooks, API, timers, and examples
 - [App Features](App-Features) - Themes, sounds, app lock, customization
 - [Advanced Settings](Advanced-Settings) - Proxy, performance, experimental features
 
