@@ -142,146 +142,59 @@ Use placeholders in aliases:
 
 ## Scripting Engine
 
-AndroidIRCX includes a lightweight scripting engine for automation.
+AndroidIRCX scripting uses JavaScript hook exports (not mIRC `ON ...` syntax).
 
-### Script Types
+### Actual AndroidIRCX Hooks
 
-1. **On TEXT** - Triggered on messages
-2. **On JOIN** - When users join
-3. **On PART** - When users leave
-4. **On QUIT** - When users quit
-5. **On NICK** - When users change nicks
-6. **On CONNECT** - When you connect
-7. **On DISCONNECT** - When you disconnect
-8. **On INPUT** - When you type (before sending)
+- `onConnect(networkId)`
+- `onDisconnect(networkId, reason?)`
+- `onMessage(msg)`
+- `onNotice(msg)`
+- `onJoin(channel, nick, msg)`
+- `onPart(channel, nick, reason, msg)`
+- `onQuit(nick, reason, msg)`
+- `onNickChange(oldNick, newNick, msg)`
+- `onKick(channel, kickedNick, kickerNick, reason, msg)`
+- `onMode(channel, setterNick, mode, target?, msg)`
+- `onTopic(channel, topic, setterNick, msg)`
+- `onInvite(channel, inviterNick, msg)`
+- `onCTCP(type, from, text, msg)`
+- `onRaw(line, direction, msg?)`
+- `onCommand(text, ctx)`
+- `onTimer(name)`
 
-### Script Format
+### Hook Export Format
 
-```
-ON <event>:<target>:<pattern>:<command>
-```
-
-### Events Reference
-
-| Event | When | Variables |
-|-------|------|-----------|
-| TEXT | Message received | `$nick`, `$chan`, `$1-` |
-| JOIN | User joins | `$nick`, `$chan`, `$address` |
-| PART | User leaves | `$nick`, `$chan`, `$1-` |
-| QUIT | User quits | `$nick`, `$1-` |
-| NICK | Nick change | `$nick`, `$newnick` |
-| KICK | User kicked | `$nick`, `$knick`, `$chan`, `$1-` |
-| MODE | Mode change | `$nick`, `$chan`, `$1-` |
-| CONNECT | You connect | `$server` |
-| DISCONNECT | You disconnect | `$server`, `$1-` |
-| INPUT | You type | `$1-` (text typed) |
-| ACTION | /me received | `$nick`, `$chan`, `$1-` |
-| NOTICE | Notice received | `$nick`, `$1-` |
-| INVITE | Invited | `$nick`, `$1-` (channel) |
-
-### Script Examples
-
-**Auto-greet on join:**
-```
-ON JOIN:#welcome:/msg $chan Welcome, $nick! Type !help for info
+```js
+module.exports = {
+  onMessage: (msg) => {},
+  onCommand: (text, ctx) => text,
+};
 ```
 
-**Simple bot response:**
-```
-ON TEXT:*:!help:/msg $chan Available commands: !time !version
-```
+### Actual AndroidIRCX Script API
 
-**Anti-flood protection:**
-```
-ON TEXT:*:*http*spam*:ignore
-```
-
-**Log joins/parts:**
-```
-ON JOIN:#important:/echo [JOIN] $nick ($address) joined $chan at $time
-```
-
-**Custom kick message:**
-```
-ON KICK:#mychannel:/msg $chan $knick was kicked by $nick: $1-
-```
-
-### Script Variables
-
-| Variable | Description |
-|----------|-------------|
-| `$me` | Your nick |
-| `$nick` | User who triggered event |
-| `$chan`/`$channel` | Channel name |
-| `$1`, `$2`, ... | Word 1, 2, etc. |
-| `$1-` | All words from 1 |
-| `$2-` | All words from 2 |
-| `$0` | Number of words |
-| `$address` | User's address (nick!user@host) |
-| `$host` | User's hostname |
-| `$ident` | User's ident |
-| `$time` | Current time |
-| `$date` | Current date |
-| `$server` | Server name |
-| `$network` | Network name |
-
-### Script Commands
-
-Within scripts, you can use:
-
-| Command | Description |
-|---------|-------------|
-| `/msg target text` | Send message |
-| `/notice target text` | Send notice |
-| `/me action` | Send action |
-| `/echo text` | Show locally only |
-| `/ignore` | Stop processing |
-| `/halt` | Stop processing |
+- `api.log(text)`
+- `api.sendMessage(channel, text, networkId?)`
+- `api.sendCommand(command, networkId?)`
+- `api.sendNotice(target, text, networkId?)`
+- `api.sendCTCP(target, type, params?, networkId?)`
+- `api.getChannelUsers(channel, networkId?)`
+- `api.getChannels(networkId?)`
+- `api.setTimer(name, delayMs, repeat?)`
+- `api.clearTimer(name)`
+- `api.getNetworkId()`
+- `api.isConnected(networkId?)`
+- `api.userNick`
+- `api.getConfig()`
 
 ### Managing Scripts
 
-Add/edit scripts:
-1. Settings > Customization > Scripts
-2. Tap "+ Add"
-3. Or import from file
+1. Open `Settings`.
+2. Go to `Scripting & Ads`.
+3. Open `Scripts (Scripting Time & No-Ads)`.
+4. Add/edit scripts and enable them.
+5. Use `Script Logs` for output/errors.
 
-Script file format (.ircs):
-```
-; Comments start with semicolon
-ON JOIN:#lobby:/msg $chan Welcome!
-ON TEXT:#help:!help:/msg $chan I can help!
-```
-
-## Advanced Usage
-
-### Command Chaining
-
-Chain multiple commands with `|`:
-```
-/mode #channel +o Alice | /msg Alice You're now an op!
-```
-
-### Conditionals in Scripts
-
-Basic conditionals:
-```
-ON TEXT:#channel:!op:if ($nick == Admin) /mode $chan +o $nick
-```
-
-### Timers
-
-Schedule delayed commands:
-```
-/timer 1 5 /msg #channel This appears in 5 seconds
-/timer 5 60 /msg #channel This repeats 5 times, every 60 seconds
-/timer -r 10 /msg #channel This repeats every 10 seconds
-/timer -c 10 /timer 10 off (cancel timer 10)
-```
-
-## Tips
-
-- Test scripts in a private channel first
-- Use `$me` instead of hardcoding your nick
-- Scripts run with your user permissions
-- Complex scripts may impact performance
-- Backup your scripts before major updates
+For full API, detailed examples, and all tips, see:
+[Scripting](Scripting)
