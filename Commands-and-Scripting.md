@@ -2,6 +2,9 @@
 
 AndroidIRCX supports extensive slash commands and a built-in scripting engine.
 
+For a focused scripting-only guide (hooks, API, timers, examples), see
+[Scripting](Scripting).
+
 ## Built-in Commands
 
 ### Basic IRC Commands
