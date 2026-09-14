@@ -6,16 +6,22 @@ Welcome to the AndroidIRCX user wiki. This wiki focuses on how to use the app.
 
 ### Getting Started
 - [Getting Started](Getting-Started) - First steps with AndroidIRCX
+- [First-Time Setup (Setup Wizard)](Setup-Wizard) - The first-launch wizard, step by step
+- [Connect to Your Own Server](Connect-to-Your-Own-Server) - Point the app at your IRC network
 - [Networks and Servers](Networks-and-Servers) - Managing IRC networks
-- [Connecting](Connecting) - Connection options and authentication
+- [Connecting](Connecting) - Connection, authentication (SASL, NickServ, certificates)
 
 ### User Features
 - [User Management](User-Management) - Ignore list, blacklist, aliases, notes
 - [IRC Services and Commands](IRC-Services-and-Commands) - NickServ, ChanServ, HostServ, OperServ
 - [Channel Operations](Channel-Operations) - Moderation, kicks, bans, modes
+- [Protection and Anti-Flood](Protection-and-Anti-Flood) - Automated anti-spam and anti-flood defenses
+- [Away and Presence](Away-and-Presence) - Away status, auto-away, and announcements
 
 ### Communication
 - [Channels and Tabs](Channels-and-Tabs) - Managing conversations
+- [Media Sharing](Media-Sharing) - Send encrypted photos, videos, voice, and files
+- [Voice and Video Calls](Voice-and-Video-Calls) - One-to-one WebRTC calls
 - [DCC and File Transfers](DCC-and-File-Transfers) - Direct client connections
 - [Security and Encryption](Security-and-Encryption) - Secure chats and encryption
 
@@ -26,7 +32,8 @@ Welcome to the AndroidIRCX user wiki. This wiki focuses on how to use the app.
 - [App Features](App-Features) - Themes, sounds, app lock, customization
 - [Advanced Settings](Advanced-Settings) - Proxy, performance, experimental features
 
-### Help
+### Community and Help
+- [Netiquette and Safety](Netiquette-and-Safety) - General rules, IRC etiquette, and staying safe
 - [Troubleshooting](Troubleshooting) - Common issues and solutions
 
 ## About the app

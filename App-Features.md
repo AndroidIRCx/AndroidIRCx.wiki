@@ -4,46 +4,57 @@ AndroidIRCX includes many convenience features to enhance your IRC experience.
 
 ## App Lock
 
-Protect your IRC data with PIN or biometric authentication.
+Protect the app with a PIN and/or biometric authentication.
 
 ### Setting Up App Lock
 
-1. Settings > Security > App Lock
-2. Enable "Require Authentication"
-3. Choose method:
-   - **PIN** - 4-8 digit code
-   - **Pattern** - Draw pattern
-   - **Biometric** - Fingerprint/Face ID (if available)
+1. Settings > Security
+2. Turn on a method first:
+   - **App Lock with PIN** - set a numeric PIN (at least 4 digits)
+   - **App Lock with Biometrics** - fingerprint/biometric (only if enrolled on the device)
+3. Enable **App Lock**
+
+PIN and biometric can be enabled together; PIN acts as the fallback if biometric fails.
 
 ### Behavior
 
-- Lock appears when app resumes from background
-- Set "Lock timeout" to delay after app switch (0-60 minutes)
-- Emergency unlock available with backup code
+- **Lock on Launch** - lock when the app is opened
+- **Lock on Background** - lock after the app is sent to the background
+- **Auto-show Biometric Prompt** - show the fingerprint prompt automatically when the lock screen opens
+- **Lock Now** - immediately lock the app
 
 ## Sound Notifications
 
-Configure different sounds for IRC events.
+Configure different sounds for IRC events in Settings > Notifications > Sound Settings.
 
-### Sound Types
+### Global Controls
 
-Configure in Settings > Notifications > Sounds:
+- **Enable Sounds** - master switch
+- **Master Volume**
+- **Play in Foreground** / **Play in Background**
+- **Sound Scheme** - Classic IRC, Modern, or Silent
 
-| Event | Default | Description |
-|-------|---------|-------------|
-| Private Message | "Pop" | New private message |
-| Channel Message | "Click" | Channel messages (can be disabled) |
-| Highlight | "Ding" | Your nick mentioned |
-| Join/Part | None | User joins/parts |
-| Notice | "Tap" | IRC notices received |
-| Disconnected | "Alert" | Network disconnection |
+### Event Sounds
+
+Each event has its own enable toggle, preview, and optional custom sound. Events are grouped:
+
+| Category | Events |
+|----------|--------|
+| Messages | Mention, Private Message, Notice, Message Sent |
+| Channel Events | User Join, Kick, Got Op, Lost Op |
+| Connection | Connected, Disconnected, Error |
+| Other | CTCP Request, DCC/Ring, Flood Protection |
+| Notify | Notify Online |
+
+Built-in sounds are bundled `.wav` files. By default Mention, Private Message, Disconnected, Connected, DCC/Ring and Notify Online are enabled.
 
 ### Custom Sounds
 
-Use your own sounds:
-1. Place MP3/OGG files in `AndroidIRCX/sounds/`
-2. Settings > Notifications > Custom Sounds
-3. Select file for each event type
+1. Open Sound Settings and tap the folder icon next to an event
+2. Pick any audio file from your device
+3. Preview it, then confirm to use it for that event
+
+Tap the undo icon to reset an event back to its default sound, or **Reset All to Defaults**.
 
 ## Themes
 
@@ -51,73 +62,79 @@ Customize the app's visual appearance.
 
 ### Built-in Themes
 
-- **Dark** (default) - Black background, easy on eyes
-- **Light** - White background, good for daylight
-- **IRcap** - Classic IRcap mIRC colors
+- **Dark** (default)
+- **Light**
 
 ### Changing Themes
 
 1. Settings > Appearance > Theme
-2. Select theme
-3. Changes apply immediately
+2. Select a theme (changes apply immediately)
 
-### Custom Colors
+Some themes offer recommended layout/display settings; you can apply the theme only or the theme plus its recommended settings.
 
-Override specific colors:
-1. Settings > Appearance > Custom Colors
-2. Change:
-   - Background color
-   - Text color
-   - Nick colors
-   - Timestamp color
-   - Link color
+### Custom Themes (Theme Editor)
+
+- **+ Create New Theme** / **Edit** / **Delete** custom themes
+- Edit every color category: Background, Text, Primary, Secondary, Accent, Status, Borders, Messages, Input, Buttons, Tabs, Modal, User List, Highlights
+- Pick colors by hex value or from the built-in swatch grid
+- Customize the per-message-type **Message format**
+- **Export Current Theme** / **Import Theme** as JSON for sharing
 
 ## Layout Options
 
-### Message Display
+### Appearance
 
-Settings > Appearance > Messages:
+Settings > Appearance:
 
-- **Timestamps** - Show/hide message times
-- **Date format** - 12h/24h, date style
-- **Nick colors** - Assign colors to nicks
-- **Show hostmasks** - Show full user@host
-- **Font size** - Small/Medium/Large
-- **Message grouping** - Group consecutive messages
+- **Tab Position** - Top / Bottom / Left / Right
+- **Message Font** - System default, Sans-serif, Sans-serif Medium, Condensed, Serif, Monospace
+- **View Mode** - Compact / Comfortable / Spacious
+- **Font Size** - Small / Medium / Large / Specified, each with an editable px value
+- **Message Spacing** / **Message Padding** (px)
+- **Navigation Bar Offset (Android)** - adjust for 3-button navigation
+- **Show Header Search** / **Show Message Search Button**
 
 ### User List
 
-Settings > Appearance > User List:
+Settings > Appearance:
 
-- **Position** - Left/Right side
-- **Width** - Compact/Normal/Wide
-- **Show icons** - Voice/op icons
-- **Sort by** - Nick/Status/Join time
-- **Color by** - Mode/Activity/None
+- **User List Position** - Left / Right / Top / Bottom
+- **User List Size** (px)
+- **User List Nick Font Size** (px)
+- **Nicklist Tongue Button** - small center handle to open/close the user list (with adjustable size)
+- **Reset User List Defaults**
+
+User-status colors (owner/admin/op/halfop/voice) are set in the Theme Editor.
+
+### Message Display
+
+Settings > Display & UI:
+
+- **Show Timestamps** and **Timestamp Display** - Always / Only first in a group / Never
+- **Timestamp Format** - 12-hour (AM/PM) / 24-hour
+- **Group Messages** - group consecutive messages from the same user
+- **Message Text Alignment** - Left / Center / Right / Justify
+- **Message Text Direction** - Auto / LTR / RTL
+- **Show Encryption Indicators** / **Show Typing Indicators**
+- **Notice Routing** and **WHOIS Display** targets
+- **Show Raw Commands** (with per-category filtering)
 
 ### Input Area
 
-Settings > Appearance > Input:
+Settings > Display & UI:
 
-- **Style** - Classic/Modern/Compact
-- **Show formatting buttons** - Bold/italic/color
-- **Show send button** - Always/When typing/Hide
-- **Autocorrect** - Enable/disable spell check
-- **Suggestions** - Show nick suggestions
+- **Show Send Button**
+- **Show Color Picker Button** - mIRC color picker next to the input
+- **Enter Key Behavior** - Send message / New line
+- **Keyboard Avoiding** and keyboard behavior/offset options
 
 ## Message Formatting
 
-Use mIRC formatting codes:
+AndroidIRCX renders standard mIRC / IRCv3 control codes: **bold**, *italic*, underline, strikethrough, reverse (swap fg/bg), color, and reset.
 
-- `Ctrl+B` - **Bold**
-- `Ctrl+I` - *Italic*
-- `Ctrl+U` - Underline
-- `Ctrl+K` - Color (then 1-2 digit color code)
-- `Ctrl+O` - Reset formatting
+Insert color codes with the color picker button (**mIRC Colors**) next to the message input. It offers foreground and background selection from the standard 16-color palette plus the extended 16-98 palette.
 
-Or use the formatting toolbar above the input field.
-
-### Colors
+### Colors (standard palette)
 
 | Code | Color | Code | Color |
 |------|-------|------|-------|
@@ -130,119 +147,89 @@ Or use the formatting toolbar above the input field.
 | 06 | Purple | 14 | Grey |
 | 07 | Orange | 15 | Light Grey |
 
+Codes 16-98 map to the extended IRC color palette.
+
 ## Customization
 
 ### Command Aliases
 
-Create shortcuts for long commands:
+Create short aliases for commands in Settings > Commands > Command Aliases:
 
-1. Settings > Customization > Aliases
-2. Tap "+ Add"
-3. Example:
-   - Alias: `opme`
-   - Command: `msg ChanServ OP #channel $me`
+1. Enter an **Alias Name (without /)**, e.g. `j`
+2. Enter the **Alias Command**, e.g. `/join {channel}`
+3. Tap **Add Alias**
 
-### Auto-Commands
+### Custom Commands
 
-Run commands automatically:
+Settings > Commands > Custom Commands - save command templates with `{param1}`, `{channel}`, `{nick}` placeholders, e.g. `/msg {channel} Hello {param1}`.
 
-1. Settings > Customization > Auto-Commands
-2. Tap "+ Add"
-3. Set:
-   - When: On Connect / On Join / On Nick Change
-   - Target: Network or Channel
-   - Command: Command to run
+### Command History
 
-Example auto-commands:
-```
-On Connect: /msg NickServ identify password
-On Join #help: /msg ChanServ OP #help
-```
+Settings > Commands > Command History - review, delete individual entries, or clear all recent commands.
 
-### Startup Channels
+### Auto-Join Channels
 
 Automatically join channels on connect:
+
 1. Network Settings > [Your Network]
-2. "Startup Channels"
-3. Add channel names (comma-separated)
+2. **Auto-Join Channels**
+3. Add channel names (comma-separated), e.g. `#channel1, #channel2`
 
 ## Backup and Restore
 
-### Local Backup
+Open the **Backup & Restore** screen.
 
-Backup settings and logs:
-1. Settings > Backup & Restore > Create Backup
-2. Choose what to include:
-   - Server settings
-   - User settings
-   - Logs
-   - Aliases
-   - Blacklists
-3. Save to file
+### Create a Backup
+
+1. Choose a **Quick Preset** (All Data / Settings Only / Minimal / Clear All) or toggle individual options:
+   - Networks & Servers
+   - App Settings
+   - Encryption Keys
+   - Identity & Connection Profiles
+   - Channel Favorites
+   - Channel Notes & Bookmarks
+   - Highlights & Notifications
+   - Open Tabs
+   - Message History
+   - Activity Logs
+2. Tap **Generate Backup**
+3. If the backup contains sensitive data (passwords, tokens, keys) you can optionally protect it with a password (**Encrypt & Export**)
+4. **Copy to Clipboard** or **Save to File**
 
 ### Restore
 
-1. Settings > Backup & Restore > Restore
-2. Select backup file
-3. Choose what to restore
+1. **Restore from Backup**
+2. **Load from File** (or paste the backup JSON)
+3. Enter the password if the backup is encrypted
+4. Confirm - this overwrites existing data, then restart the app
 
-### Cloud Backup
-
-Link to cloud storage:
-- Google Drive
-- Dropbox
-- Nextcloud
-
-Settings > Backup & Restore > Cloud Sync
-
-## Log Management
-
-### Log Storage
-
-Settings > Logs & Storage:
-
-- **Enable logging** - Save conversations
-- **Log location** - Where logs are stored
-- **Log format** - Plain text/HTML
-- **Retention** - Keep logs for X days (0 = forever)
-
-### Viewing Logs
-
-- Long-press channel/query → "View Logs"
-- Or Settings > Logs & Storage > Browse Logs
-
-### Export Logs
-
-Export specific conversations:
-1. Open channel/query
-2. Menu → Export Logs
-3. Choose format and date range
+> Note: message history and activity logs are stored locally on the device and can be included in a backup. There is no cloud sync; backups are local files you manage yourself.
 
 ## Shortcuts and Gestures
 
-### Navigation
+### Gestures
 
-- **Swipe left/right** - Switch channels
-- **Long-press tab** - Close/leave
-- **Double-tap message** - Quote/reply
-- **Swipe down** - Refresh/disconnect menu
+Settings > Display & UI:
 
-### Quick Actions
+- **Swipe Behavior**:
+  - *Off* (default)
+  - *Switch tabs* - swipe left/right to move to the next/previous tab
+  - *Show/hide panels* - swipe right for the tabs panel, swipe left for the nicklist
+- **Switch tabs on channel list scroll** (with an **Invert scroll & swipe direction** option)
+- **Nicklist tongue** handle to slide the user list open/closed
 
-- **Tap nick** - Insert nick in input
-- **Long-press nick** - User menu
-- **Tap link** - Open in browser
-- **Long-press link** - Copy/share
+### Touch Actions
+
+- **Long-press a message** - open the message menu (reply, etc.)
+- **Long-press a nick** - open the user menu
+- **Tap a link** - open it (optionally after a confirmation prompt, see **Confirm Before Opening Links**)
 
 ### Keyboard Shortcuts
 
-With hardware keyboard:
+With a hardware keyboard (Android):
 
-- `Tab` - Nick completion
-- `Ctrl+Tab` / `Ctrl+Shift+Tab` - Next/prev channel
-- `Ctrl+L` - Clear screen
-- `Ctrl+N` - New network
-- `Ctrl+W` - Close current
-- `Ctrl+K` - Insert color code
-- `Ctrl+B/I/U` - Formatting
-- `↑/↓` - Scroll through input history
+- `Ctrl+Tab` - Next tab
+- `Ctrl+Shift+Tab` - Previous tab
+- `Ctrl+N` - Add channel / network
+- `Ctrl+S` - Open settings
+- `Ctrl+Shift+K` - Activate kill switch (panic)

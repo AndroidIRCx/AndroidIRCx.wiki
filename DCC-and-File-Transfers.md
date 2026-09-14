@@ -21,7 +21,8 @@ Start a direct chat session with another user.
 
 Or via context menu:
 1. Long-press user's nick
-2. Select "DCC Chat"
+2. Open the **CTCP + DCC >** submenu
+3. Select **Start DCC Chat**
 
 ### Accepting DCC Chat
 
@@ -47,13 +48,9 @@ When someone sends you a DCC chat:
 
 **Method 2 - Context Menu:**
 1. Long-press user's nick
-2. Select "Send File"
-3. Choose file from device
-
-**Method 3 - Attachment Button:**
-1. Tap paperclip in message input
-2. Select "DCC File"
-3. Choose file
+2. Open the **CTCP + DCC >** submenu
+3. Select **Offer DCC Send**
+4. Choose file from device
 
 ### File Size Limits
 
@@ -73,7 +70,7 @@ When someone sends you a file:
 ### Transfer Progress
 
 View active transfers:
-- Swipe to "Transfers" tab in main interface
+- Open the header menu → **DCC Transfers**
 - Shows: filename, progress %, speed, time remaining
 - Tap to cancel ongoing transfer
 
@@ -93,11 +90,13 @@ View completed transfers:
 
 ## DCC Settings
 
+There is no top-level "Settings > DCC" section. All DCC settings live under **Settings > Connection & Network > DCC Settings**.
+
 ### Auto-Accept
 
 Configure automatic acceptance:
 
-1. Settings > DCC & File Transfers
+1. Settings > Connection & Network > DCC Settings
 2. **Auto-Accept From:**
    - Nobody (default)
    - Friends only
@@ -107,13 +106,13 @@ Configure automatic acceptance:
 ### Download Location
 
 Set default save directory:
-1. Settings > DCC & File Transfers > Download Location
+1. Settings > Connection & Network > DCC Settings > Download Location
 2. Choose folder (default: `/sdcard/Android/data/.../files/DCC/`)
 
 ### Bandwidth Limits
 
 Limit transfer speed:
-1. Settings > DCC & File Transfers > Bandwidth Limit
+1. Settings > Connection & Network > DCC Settings > Bandwidth Limit
 2. Set max KB/s (0 = unlimited)
 
 ## DCC Technical Details
@@ -135,27 +134,13 @@ DCC may fail if:
 **Solutions:**
 - Use UPnP (if router supports)
 - Manually forward ports (advanced)
-- Use reverse DCC (receiver initiates connection)
-
-### Reverse DCC
-
-For when sender is behind firewall:
-
-```
-/dcc send -r nickname file  # Sender uses reverse
-/dcc get nickname file       # Receiver initiates
-```
 
 ## DCC Commands Summary
 
 | Command | Description |
 |---------|-------------|
 | `/dcc chat <nick>` | Start DCC chat |
-| `/dcc send <nick> <file>` | Send file |
-| `/dcc send -r <nick> <file>` | Send (reverse) |
-| `/dcc get <nick> <file>` | Accept/retrieve file |
-| `/dcc close <nick>` | Close DCC connection |
-| `/dcc list` | Show active transfers |
+| `/dcc send <nick> [path] [port]` | Send file |
 
 ## Security Considerations
 
@@ -171,8 +156,8 @@ For when sender is behind firewall:
 
 | Issue | Solution |
 |-------|----------|
-| "Connection refused" | Check firewall, try reverse DCC |
+| "Connection refused" | Check firewall and NAT/port forwarding |
 | "Timeout" | Check if sender still online, check NAT |
 | Transfer stalls | Check connection, try resume |
 | Can't receive | Ensure storage permissions granted |
-| Wrong IP shown | Check Settings > DCC > External IP |
+| Wrong IP shown | Check Settings > Connection & Network > DCC Settings > DCC Host/IP Override |

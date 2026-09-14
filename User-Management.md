@@ -2,6 +2,17 @@
 
 AndroidIRCX includes powerful user management features: Ignore List, Blacklist, User Notes, and Aliases.
 
+## Which list should I use?
+
+Several features act on users - here is when to use each:
+
+- **Ignore** - hide someone's messages from your own view. Local only; they don't know, and others still see them.
+- **Blacklist** - automatically act (ban, kick+ban, or run a command) when a matching user joins a channel where you have ops.
+- **Notify / Monitor** - get alerted when a specific user comes online (uses IRCv3 MONITOR).
+- **User Lists** (Notify, AutoOp, AutoVoice, Protected) - automatically op, voice, or protect specific trusted users.
+
+Notes and aliases below are just labels you attach to a nick for your own reference.
+
 ## Ignore List
 
 The Ignore List prevents messages from specific users from appearing in your view.

@@ -36,10 +36,11 @@ Access via: Long-press user → IRC Services → NickServ
 
 ### Auto-Identify
 
-Enable automatic identification:
-1. Settings > Network Settings > [Your Network]
-2. Set NickServ Password
-3. Enable "Auto-Identify"
+There is no "Auto-Identify" toggle, and the NickServ password is not stored in Network Settings. Set the **NickServ Password** field on your Identity Profile:
+1. Settings > Identity Profiles > [Your Profile]
+2. Set the NickServ Password
+
+Once set, the app sends IDENTIFY automatically after connecting.
 
 Or use SASL for more secure authentication (see [SASL](SASL-EXTERNAL-Certificates)).
 
@@ -117,7 +118,7 @@ Use these commands in any query or channel:
 
 ## User Modes
 
-Set user modes with `/umode <+/-mode>`:
+Set your own user modes with `/mode <yournick> <+/-mode>` (there is no `/umode` command):
 
 | Mode | Description |
 |------|-------------|

@@ -1,12 +1,19 @@
 # Advanced Settings
 
-This guide covers advanced configuration options in AndroidIRCX.
+Advanced configuration in AndroidIRCX. Most of these options live under
+**Settings > Connection & Network**, with related toggles in **Background & Battery**,
+**Display & UI**, and **Security**.
 
-## Network Configuration
+> Note: There is no single "Advanced" menu. The dedicated *Advanced* section is
+> currently empty — DCC, proxy, and connection-quality settings were moved into
+> **Connection & Network**.
 
-### Custom Server Ports
+## Network & Identity
 
-Most networks use standard ports, but you can customize:
+### Server Ports
+
+Most networks use standard ports; you can enter a custom one when adding a server
+(`irc.example.com:6697`).
 
 | Port | Description |
 |------|-------------|
@@ -14,260 +21,155 @@ Most networks use standard ports, but you can customize:
 | 6668-6669 | Alternate IRC ports |
 | 6697 | Standard IRC SSL/TLS |
 | 9999 | Alternate SSL port |
-| 194 | Standard IRC (privileged) |
-
-Enter custom port when adding a server: `irc.example.com:6667`
 
 ### Server Password
 
-Some servers require a connection password:
-1. Add/Edit network
-2. Enter password in "Server Password"
-3. This is different from NickServ password
+Some servers require a connection password (separate from NickServ/SASL):
 
-### Custom User Info
+1. Networks list > edit a server
+2. Enter **Server Password (Optional)**
 
-Configure your IRC identity:
-1. Settings > Network Settings > User Information
-2. Set:
-   - **Real Name** - Displayed in WHOIS
-   - **Ident** - Username shown in hostmask
-   - **Quit Message** - Shown when you quit
+### Identity Fields
 
-### Alternative Nicks
+Networks list > edit network:
 
-If your preferred nick is taken:
-1. Network Settings > Alternative Nicks
-2. Enter comma-separated list: `John_, John__, Guest123`
-3. App tries each in order
+- **Nickname** (required)
+- **Alternative Nickname** — single fallback nick if your primary is taken
+- **Real Name** (required) — shown in WHOIS
+- **Ident / Username** — username shown in the hostmask
+- **SASL Password** / **WEBIRC Password** (where applicable)
 
-## Connection Options
+Multiple servers can be added per network; the app tries the next if one fails.
 
-### Reconnection Settings
+### Default Text Encoding
 
-Settings > Network Settings > Reconnection:
+Settings > Connection & Network:
 
-- **Auto-reconnect** - Reconnect on disconnect
-- **Retry attempts** - Number of tries (0 = infinite)
-- **Retry delay** - Seconds between attempts
-- **Exponential backoff** - Increase delay each try
+- **Default Text Encoding** — charset for networks without an explicit override
+- **Prefer UTF-8 (fallback to encoding)** — read as UTF-8, use the selected
+  encoding only for text that is not valid UTF-8
 
-### Connection Timeout
+## Connection Behavior
 
-- **Ping timeout** - How long to wait for server ping
-- **Connect timeout** - How long to wait for connection
-- **Keep-alive** - Send pings to prevent timeout
+Settings > Connection & Network:
 
-### Multiple Servers
+- **Quick Connect Network** — network the header tap connects to
+- **Auto-Connect to Favorite Server** — prefer the server marked favorite
 
-Configure backup servers:
-1. Network Settings > Server List
-2. Add multiple servers
-3. App tries next if first fails
+### Auto-Reconnect
 
-## Proxy Settings
+Per-network submenu:
 
-### Using a Proxy
+- **Enable Auto-Reconnect**
+- **Rejoin Channels After Reconnect**
+- **Smart Reconnection** — space out attempts to avoid flooding
+- **Max Reconnection Attempts** (0 = unlimited)
+- **Initial Delay (ms)** (default 1000)
+- **Max Delay (ms)** (default 60000)
 
-Route IRC through SOCKS/HTTP proxy:
+### Connection Quality
 
-1. Settings > Advanced > Proxy Settings
-2. Select type:
-   - **SOCKS4** / **SOCKS5** - Most common
-   - **HTTP Proxy** - For corporate networks
-   - **HTTPS Proxy** - Encrypted proxy
-3. Enter:
-   - Proxy hostname/IP
-   - Port
-   - Username/Password (if required)
+Submenu with live statistics:
 
-### Tor Support
+- **Rate Limiting** — Messages Per Second, Burst Limit
+- **Flood Protection** — Max Messages Per Window, Window Size (ms)
+- **Lag Monitoring** — Lag Check Method (CTCP Ping / Server Ping),
+  Ping Interval (ms), Warning Threshold (ms)
+- **Connection Statistics** — uptime, messages/bytes sent & received,
+  current/avg/min/max ping, lag status
 
-Connect via Tor for anonymity:
+### IRCv3 Diagnostics
 
-1. Install Orbot (Tor for Android)
-2. Settings > Advanced > Proxy > Tor
-3. Or:
-   - Proxy Type: SOCKS5
-   - Host: `127.0.0.1`
-   - Port: `9050` (Orbot default)
+**IRCv3 Diagnostics** — inspect CAP, ISUPPORT, transport (WebSocket/WEBIRC),
+and unavailable feature details for the current network.
 
-**Tor Tips:**
-- Use SSL even with Tor (defense in depth)
-- Some networks block Tor exit nodes
-- Consider using SASL EXTERNAL with certificates
-- May need to enable "DNS through proxy"
+### Identity Profiles
 
-### DNS Through Proxy
+**Identity Profiles** — save and reuse nick/identity sets across networks.
 
-Resolve hostnames via proxy:
-- Enable: Settings > Advanced > DNS Through Proxy
-- Prevents DNS leaks
-- Required for Tor
-- May be slower
+## Proxy
 
-## Performance Settings
+Settings > Connection & Network > **Global Proxy** (routes all connections):
 
-### Buffer Management
+1. **Enable Global Proxy**
+2. **Proxy Type** — SOCKS5, SOCKS4, HTTP, or TOR
+3. **Proxy Host** and **Proxy Port**
+4. **Proxy Username (optional)** / **Proxy Password (optional)**
 
-Control memory usage:
+### Tor
 
-Settings > Advanced > Buffers:
+- Set **Proxy Type: TOR**, or use **SOCKS5** with host `127.0.0.1`, port `9050`
+  (Orbot default)
+- Use SSL even over Tor (defense in depth)
+- Some networks block Tor exit nodes; SASL EXTERNAL with a client certificate helps
 
-- **Max buffer size** - Lines to keep per channel (default: 1000)
-- **Scrollback** - Lines to load when opening (default: 100)
-- **Auto-trim** - Automatically remove old lines
-- **Trim threshold** - When to start trimming
+## Channels
 
-### Connection Pooling
+Settings > Connection & Network:
 
-For multiple networks:
-- **Shared connection pool** - Reuse sockets
-- **Max connections** - Limit simultaneous connections
-- **Connection timeout** - Close idle connections
+- **Channel Favorites** — manage favorite channels across networks
+- **Auto-Join Favorites on Connect**
+- **Auto-Rejoin on Kick**
+- **Auto-Voice on Join** — for all users, operators/halfops, or IRC ops
 
-### Graphics Performance
+## DCC
 
-Settings > Advanced > Graphics:
+Settings > Connection & Network > **DCC Settings**:
 
-- **Hardware acceleration** - Use GPU for rendering
-- **60 FPS mode** - Smoother scrolling (uses more battery)
-- **Reduced animations** - For older devices
-- **Web link previews** - Disable to save data
+- **Min Port** / **Max Port** (default 5000-6000) and **DCC Host/IP Override**
+- **Getting files (auto)** — Accept / Reject / Don't send
+- **File type filters** — Accept / Reject / Don't send lists
+- **Auto accept CHAT from** / **Auto accept gets from** — trust levels 1-4
+- **Passive DCC**, **Block private/local IPs** (SSRF protection, on by default),
+  **Allow DCC by IP**
+- **Max. speed on sends (KB/s)** / **Cancel if send speed is above (KB/s)**
+- **Download folder**
 
-## Logging and Debug
+## WHOIS Idle Format
 
-### Debug Logging
+Settings > Connection & Network:
 
-Enable for troubleshooting:
+- **Auto-detect WHOIS idle format** — automatically use `/WHOIS nick nick` on
+  Undernet-like networks
+- **Use /WHOIS nick nick format** — manual override for better idle results
 
-1. Settings > Advanced > Debug
-2. Enable:
-   - **IRC protocol logging** - Log raw IRC traffic
-   - **App debug logging** - Log internal events
-   - **Crash reporting** - Auto-send crash reports
+## Password Security
 
-### Log Locations
+Settings > Connection & Network (can be combined):
 
-- IRC logs: Settings > Logs & Storage > Open Folder
-- Debug logs: `/Android/data/.../files/logs/debug/`
+- **Biometric Lock for Passwords** — fingerprint/biometric before showing or
+  editing stored passwords
+- **PIN Lock for Passwords** — PIN before showing/editing passwords, and as a
+  biometric fallback
 
-### Export Debug Info
+(App-level lock — App Lock, Lock on Launch/Background, Allow Screenshots, and
+encryption-key management — lives under **Settings > Security**.)
 
-Share diagnostic info:
-1. Settings > Advanced > Debug > Export Debug Info
-2. Includes:
-   - App version
-   - Device info
-   - Recent logs
-   - Network config (with passwords hidden)
+## Background & Battery
 
-## Experimental Features
+Settings > Background & Battery:
 
-Access via: Settings > Advanced > Experimental
+- **Keep Connection Alive** — maintain the IRC connection in the background
+- **Battery Optimization** — shows current status
+- **Open Battery Settings** — exclude the app from battery optimization
 
-⚠️ May be unstable or change in future versions
+## Raw Commands & Logging
 
-### Available Experiments
+Settings > Display & UI:
 
-| Feature | Description |
-|---------|-------------|
-| IRCv3 Tag Support | Display message tags |
-| Extended-Join | Show account info on joins |
-| Account-Tag | Show account in messages |
-| Batch Support | Group related messages |
-| Message Splitting | Auto-split long messages |
-| Multiline Editing | Type multiple lines at once |
-| Background Image | Custom chat background |
+- **Show Raw Commands** — display raw IRC protocol messages
+- **Raw Categories** — choose which raw messages appear: Connection,
+  Incoming traffic, Outgoing traffic, Server notices, Channel notices,
+  User notices, Auth & identity, Debug
 
-### Enabling Experiments
+## Backup & Restore
 
-1. Go to Experimental section
-2. Toggle features on/off
-3. Restart app to apply some changes
+Settings > Backup & Restore:
 
-## Data Usage
-
-### Mobile Data Settings
-
-Settings > Advanced > Data Usage:
-
-- **Wi-Fi only** - Don't use mobile data
-- **Low data mode** - Reduce traffic
-- **Image auto-load** - Disable on mobile
-- **DCC on Wi-Fi only** - Prevent large transfers on data
-- **Compress traffic** - Enable compression
-
-### Data Saver Mode
-
-One-ticket data reduction:
-1. Settings > Advanced > Data Saver
-2. Enables:
-   - No auto-image load
-   - No link previews
-   - Reduced logging
-   - Compressed traffic
-   - Limited history loading
-
-## Security Settings
-
-### Certificate Pinning
-
-Verify specific server certificates:
-1. Settings > Security > Certificate Pinning
-2. Add certificate fingerprints
-3. App rejects connections with different certs
-
-### Password Storage
-
-Choose how passwords are stored:
-- **Android Keystore** (recommended) - Encrypted, hardware-backed
-- **Encrypted preferences** - Encrypted, software-backed
-- **Plain text** (not recommended)
-
-### Clipboard Settings
-
-Control clipboard access:
-- **Clear on minimize** - Clear sensitive data
-- **Disable copy password** - Prevent copying passwords
-- **URL masking** - Hide URLs when copied
-
-## Import/Export
-
-### Import from Other Clients
-
-Import settings from:
-- AndroIRC
-- AndChat
-- HoloIRC
-- IRCCloud (export)
-
-Settings > Backup & Restore > Import
-
-### Export Configuration
-
-Backup everything:
-Settings > Backup & Restore > Export > Full Config
-
-Creates file with:
-- All network settings
-- User preferences
-- Aliases and scripts
-- Blacklists and ignores
-
-## Command-Line Parameters
-
-For automation/debugging, you can launch with:
-
-```
-# Auto-connect to network
-am start -n com.androidircx/.MainActivity --es connect "NetworkName"
-
-# Open specific channel
-am start -n com.androidircx/.MainActivity --es channel "#channel"
-
-# Import config
-am start -n com.androidircx/.MainActivity --es import "/path/to/config.json"
-```
-
-(Requires ADB shell access)
+- Export/import a backup with selectable categories: Networks & Servers,
+  App Settings, Encryption Keys, Identity & Connection Profiles,
+  Channel Favorites, Channel Notes & Bookmarks, Highlights & Notifications,
+  Open Tabs, Message History, Activity Logs
+- Backups may contain sensitive data; optional **encryption** is offered
+- **Server preset import** pulls network/server presets from the online IRC
+  database (`irc.dbase.in.rs`)

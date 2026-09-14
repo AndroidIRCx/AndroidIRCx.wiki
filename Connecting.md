@@ -33,6 +33,48 @@ AndroidIRCX uses standard IRCv3 negotiation:
 - CAP END
 - NICK/USER registration
 
+## Authentication
+
+Most networks let you log in to your registered account so you keep your nick and channel access. AndroidIRCX supports SASL, NickServ, client certificates, and a couple of network-specific logins, and tries them in a sensible order automatically. Identity, SASL, and the client certificate are set in a network's **Network Settings**; the NickServ password lives on the **Identity Profile**.
+
+### SASL (recommended)
+In **Network Settings > SASL Authentication**:
+
+- **SASL Mechanism** - `PLAIN` (account + password) or `SCRAM-SHA-256` (challenge-response; your password is never sent over the network).
+- **SASL Account** - your account name on the network.
+- **SASL Password** - your account password.
+
+SASL runs during the connection handshake, and only if the server advertises SASL.
+
+### NickServ auto-identify (fallback)
+If you do not use SASL (or the server does not support it), set a **NickServ Password** on the identity the network uses (**Settings > Identity Profiles**, or "Manage Identity Profiles" from Network Settings). After connecting, the app automatically sends `IDENTIFY` to NickServ for you.
+
+### Client certificate (SASL EXTERNAL)
+In **Network Settings > SASL EXTERNAL (Client Certificate)** you can **Generate New**, **Select Existing**, or paste a PEM certificate. When one is set, the app logs in with SASL EXTERNAL and needs no password. Use **View Fingerprint** and add it to your account with `/msg NickServ CERT ADD <fingerprint>`. See [SASL EXTERNAL Certificates](SASL-EXTERNAL-Certificates).
+
+### Server password
+If the server itself requires a password to connect (different from your account login), set it in **Server Settings > Server Password**.
+
+### Order the app tries
+1. **SASL EXTERNAL** - if a client certificate is configured.
+2. **SASL PLAIN / SCRAM-SHA-256** - if a SASL account and password are set.
+3. **NickServ IDENTIFY** - fallback, if a NickServ password is set.
+4. **Network-specific** - QuakeNet `Q` or Undernet `X` login when detected.
+
+SASL steps run only if the server advertises SASL. The NickServ and network-specific steps run after you connect and are skipped if SASL already logged you in.
+
+## Identity profiles
+
+An **Identity Profile** bundles a nick, alternative nick, real name, ident, and login secrets (SASL account/password, NickServ password) so you can reuse one identity across networks. Manage them in **Settings > Identity Profiles**, then attach one to a network in its Network Settings. The Setup Wizard creates a profile for you from the identity you enter.
+
+## IRCv3 and transports
+
+AndroidIRCX speaks IRCv3 and requests 27+ capabilities automatically. You can see exactly what a server negotiated in **IRCv3 Info** (from the options menu, marked with a "v3" badge). Advanced, optional extras live in Settings and are off by default - most users never need them:
+
+- **Experimental capabilities** - toggle individual draft/experimental IRCv3 features.
+- **WebIRC** - send a `WEBIRC` block before connecting (for gateways/bouncers that expect it).
+- **WebSocket transport** - connect over an IRCv3 WebSocket endpoint instead of raw TCP.
+
 ## Common connection issues
 
 - Wrong server hostname or port.

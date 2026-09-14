@@ -110,6 +110,16 @@ Solutions:
 - Verify E2EE is enabled
 - Check Key Management in Settings
 
+### Text Looks Garbled (wrong accents/Cyrillic/Asian)
+
+Symptoms: Accented letters, Cyrillic, or Asian characters show as boxes or wrong symbols (this is an encoding problem, not encryption)
+
+Solutions:
+- Set the network's character set: Network Settings > Text Encoding (for example Windows-1251 for Cyrillic, Shift_JIS for Japanese)
+- Turn on "Prefer UTF-8 (fallback to encoding)" so modern UTF-8 still reads correctly
+- Or set a global default: Settings > Connection > Default Text Encoding
+- Encoding changes apply on the next reconnect
+
 ## Channel Problems
 
 ### Can't Join Channel
@@ -246,7 +256,7 @@ Solutions:
 
 - Join #AndroidIRCX on irc.dbase.in.rs
 - Email: support@androidircx.com
-- GitHub Issues: github.com/yourrepo/issues
+- GitHub Issues: https://github.com/AndroidIRCX/AndroidIRCX/issues
 
 ### Gather Information
 

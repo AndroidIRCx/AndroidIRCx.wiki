@@ -32,12 +32,8 @@ For a focused scripting-only guide (hooks, API, timers, examples), see
 | `/kick #channel user [reason]` | Kick user | `/kick #general Spammer Go away` |
 | `/ban #channel mask` | Ban mask | `/ban #general *!*@bad.host` |
 | `/unban #channel mask` | Remove ban | `/unban #general *!*@bad.host` |
-| `/op #channel user` | Give operator | `/op #general Alice` |
-| `/deop #channel user` | Remove operator | `/deop #general Bob` |
-| `/voice #channel user` | Give voice | `/voice #general Charlie` |
-| `/devoice #channel user` | Remove voice | `/devoice #general Dave` |
-| `/mode #channel +/-mode` | Set mode | `/mode #general +i` |
-| `/umode +/-mode` | Set user mode | `/umode +w` |
+| `/mode #channel +/-mode` | Set channel mode (also op/voice: `+o`/`-o`, `+v`/`-v`) | `/mode #general +o Alice` |
+| `/mode YourNick +/-mode` | Set your own user mode | `/mode YourNick +w` |
 
 ### List and Search Commands
 
@@ -71,26 +67,19 @@ For a focused scripting-only guide (hooks, API, timers, examples), see
 
 | Command | Description |
 |---------|-------------|
-| `/dcc chat user` | Start DCC chat |
-| `/dcc send user file` | Send file |
-| `/dcc send -r user file` | Reverse DCC send |
-| `/dcc get user file` | Get file |
-| `/dcc close user` | Close DCC |
-| `/dcc list` | Show transfers |
+| `/dcc chat <nick>` | Start DCC chat |
+| `/dcc send <nick> [path] [port]` | Send file |
 
 ### App Commands
 
 | Command | Description |
 |---------|-------------|
 | `/clear` | Clear current buffer |
-| `/clearall` | Clear all buffers |
 | `/echo message` | Display message locally |
 | `/notify user [note]` | Add to notify list |
 | `/unnotify user` | Remove from notify |
 | `/ignore user` | Add to ignore |
 | `/unignore user` | Remove from ignore |
-| `/alias name command` | Create alias |
-| `/unalias name` | Remove alias |
 
 ## Aliases
 
@@ -98,46 +87,35 @@ Aliases create shortcuts for frequently used commands.
 
 ### Creating Aliases
 
-**In Settings:**
+Aliases are created only in Settings (there is no `/alias` command):
 1. Settings > Customization > Aliases
 2. Tap "+ Add"
 3. Enter:
    - Alias name
-   - Command (with parameters)
-
-**Via Command:**
-```
-/alias name command here
-```
+   - Command (with placeholders)
 
 ### Alias Parameters
 
-Use placeholders in aliases:
+Use positional placeholders in the command:
 
 | Placeholder | Description |
 |-------------|-------------|
-| `$1` | First parameter |
-| `$2` | Second parameter |
-| `$*` | All parameters |
-| `$me` | Your current nick |
-| `$channel` | Current channel |
-| `$server` | Current server |
-| `$time` | Current time |
-| `$date` | Current date |
+| `{channel}` | Current channel |
+| `{nick}` | Target nick |
+| `{param1}` | First parameter |
+| `{param2}` | Second parameter |
 
 ### Example Aliases
 
+Each entry is an alias name followed by its command (configured in Settings):
+
 ```
-/alias opme /msg ChanServ OP $channel $me
-/alias deopme /msg ChanServ DEOP $channel $me
-/alias id /msg NickServ IDENTIFY $1
-/alias hi /msg $channel Hello $1!
-/alias j /join $1
-/alias p /part $channel
-/alias q /query $1
-/alias slap /me slaps $1 around a bit with a large trout
-/alias k /kick $channel $1 $2-
-/alias kb /ban $channel $1 | /kick $channel $1 $2-
+opme   /msg ChanServ OP {channel} {nick}
+id     /msg NickServ IDENTIFY {param1}
+hi     /msg {channel} Hello {param1}!
+j      /join {param1}
+q      /query {param1}
+slap   /me slaps {param1} around a bit with a large trout
 ```
 
 ## Scripting Engine

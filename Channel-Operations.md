@@ -8,7 +8,7 @@ This guide covers channel moderation, operator commands, and user management in 
 
 - Register channel with ChanServ (see [IRC Services](IRC-Services-and-Commands))
 - Be granted +o by another op
-- Use `/op` command (if network allows)
+- Have an existing op run `/mode #channel +o yournick`
 
 ### Operator Powers
 
@@ -25,9 +25,8 @@ As an operator (+o), you can:
 
 **Method 1 - Context Menu:**
 1. Long-press the user's nick
-2. Select "Kick"
-3. Enter reason (optional)
-4. Tap OK
+2. Open the **Operator Controls >** submenu (only shown when you are op/half-op)
+3. Choose **Kick** or **Kick (with message)**
 
 **Method 2 - Slash Command:**
 ```
@@ -52,8 +51,8 @@ When banning via context menu, choose the mask type:
 | 7 | `nick!*@host` | By nick and host |
 | 8 | `nick!*user@*.host` | By nick, partial ident, domain |
 | 9 | `nick!*@*.host` | By nick and domain |
-| 10 | `*nick!*@*` | By partial nick |
-| 11 | `nick!*@*` | By exact nick only |
+| 10 | `nick!*@*` | Ban by nick only |
+| 11 | `*!user@*` | Ban by ident only |
 
 **Recommended:** Type 2 (`*!*@host`) for most bans - bans by hostname regardless of nick or ident.
 
@@ -61,9 +60,9 @@ When banning via context menu, choose the mask type:
 
 Quick action to remove and ban simultaneously:
 1. Long-press user
-2. Select "Kick + Ban"
-3. Choose ban mask type
-4. Add reason
+2. Open the **Operator Controls >** submenu
+3. Choose **Ban**, **Kick + Ban**, or **Kick + Ban (with message)**
+4. Choose ban mask type
 
 ## Voice Mode
 
@@ -71,13 +70,13 @@ Give users voice (+v) to allow speaking in +m (moderated) channels.
 
 ### Giving Voice
 
-- `/voice #channel nickname`
+- `/mode #channel +v nickname`
 - Or long-press user → "Give Voice"
 - Via ChanServ: `/msg ChanServ VOICE #channel nickname`
 
 ### Taking Voice
 
-- `/devoice #channel nickname`
+- `/mode #channel -v nickname`
 - Or long-press user → "Take Voice"
 
 ## Channel Modes Reference

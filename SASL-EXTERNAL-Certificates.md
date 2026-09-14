@@ -31,9 +31,10 @@ You can also use:
 
 ## Enable SASL EXTERNAL
 
-1. In Network Settings, enable SASL.
-2. Choose "EXTERNAL" as the mechanism.
-3. Save and reconnect.
+There is no selectable "EXTERNAL" mechanism — the mechanism selector only offers PLAIN, SCRAM-SHA-256, and SCRAM-SHA-256-PLUS. EXTERNAL is used automatically once you configure a client certificate in the SASL EXTERNAL section.
+
+1. Configure a client certificate in the SASL EXTERNAL section (see above).
+2. Save and reconnect — the app authenticates with EXTERNAL automatically.
 
 ## Troubleshooting
 
