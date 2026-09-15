@@ -34,6 +34,6 @@ Do not:
 - Use **Ignore** and the **Blacklist** to silence abusive users (see [User Management](User-Management)).
 - Report abuse to the channel operators or network staff (for example via ChanServ/OperServ or a `/msg` to staff).
 - Use the **Kill Switch** to disconnect from everything immediately (and optionally wipe data) if you need to.
-- Report app bugs or security issues on [GitHub Issues](https://github.com/AndroidIRCX/AndroidIRCX/issues) or in the `#AndroidIRCX` support channel. Report security vulnerabilities privately through GitHub Security Advisories rather than a public issue.
+- Report app bugs or security issues on [GitHub Issues](https://github.com/AndroidIRCx/AndroidIRCx/issues) or in the `#AndroidIRCX` support channel. Report security vulnerabilities privately through GitHub Security Advisories rather than a public issue.
 
 See also: [Security and Encryption](Security-and-Encryption), [Troubleshooting](Troubleshooting).

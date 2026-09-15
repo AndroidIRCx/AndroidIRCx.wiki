@@ -256,7 +256,7 @@ Solutions:
 
 - Join #AndroidIRCX on irc.dbase.in.rs
 - Email: support@androidircx.com
-- GitHub Issues: https://github.com/AndroidIRCX/AndroidIRCX/issues
+- GitHub Issues: https://github.com/AndroidIRCx/AndroidIRCx/issues
 
 ### Gather Information
 
