@@ -90,6 +90,8 @@ The reference the model is given is built from the app's own list of hooks and A
 
 **Settings > AI > Assistant**
 
+The row is disabled until a provider is ready, and says what is missing.
+
 Ask it things about your own IRC session:
 
 - "Which channels am I in?"
@@ -124,9 +126,9 @@ Sending IRC messages to an AI provider means sending other people's words to a c
 
 **Consent.** Before any cloud provider runs, you have to agree explicitly, in a dialog that says plainly what gets sent. Local providers never ask, because nothing leaves your network. You can withdraw consent at any time; it takes effect on the next call.
 
-**Per-channel opt-in.** AI is off for every channel until you turn it on for that channel. A script or the assistant asking to read a channel you have not enabled is refused before anything is sent. `/ai` and script generation are not affected — those carry only your own words.
+**Per-channel opt-in.** AI is off for every channel until you turn it on for that channel. Settings > AI > Privacy lists the channels AI may read, each with a **Revoke** button. A script or the assistant asking to read a channel you have not enabled is refused before anything is sent. `/ai` and script generation are not affected — those carry only your own words.
 
-**Identifying data removed.** With redaction on (the default), before anything is sent:
+**Identifying data removed.** The **Remove identifying data** switch, on by default, strips the following before anything is sent:
 
 - Nicknames become `user1`, `user2`, consistently within one request, so the model can still follow who replied to whom without learning any names
 - IP addresses, IRC hostmasks (`nick!user@host`) and e-mail addresses are stripped

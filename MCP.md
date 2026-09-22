@@ -70,7 +70,7 @@ This is the direction people underestimate. Your phone stops being a thing you r
 
 1. Turn the server on in the app. Note the address and the token.
 2. If the assistant is on another machine, also turn on **Reachable from the network** and use the phone's IP instead of `127.0.0.1`.
-3. In your MCP client, add a server of type **Streamable HTTP** pointing at `http://<address>:8765/mcp`, with the token as a bearer token.
+3. In your MCP client, add a server of type **Streamable HTTP** pointing at `http://<address>:8765/mcp` (8765 is the default port; the app shows the address it is actually using), with the token as a bearer token.
 4. The client should list the app's tools: channels, users, history search, and — if you allowed it — sending, joining and leaving.
 
 ### The two switches that matter
