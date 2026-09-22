@@ -250,6 +250,103 @@ Solutions:
 - Use latest backup file
 - Try export/import individually
 
+## AI and MCP Issues
+
+### "Consent required" / nothing happens when I ask
+
+Symptoms: every AI call fails immediately, nothing is sent
+
+Solution:
+- Settings > AI > Privacy > turn on **Allow sending messages to a provider**
+- This is deliberate: until you agree, nothing leaves the device
+- Local providers (Ollama, LM Studio) never need this
+
+### "AI is not enabled for #channel"
+
+Symptoms: `/summarize` or the assistant refuses one channel but works elsewhere
+
+Solution:
+- AI is off per channel until you enable it. Settings > AI > Privacy shows the
+  channels AI may read, with a Revoke button for each
+- `/ai` and script generation are unaffected — they carry only your own words
+
+### My API key is rejected
+
+Symptoms: "The API key was rejected by the provider"
+
+Solutions:
+- Check you created a **developer API key**, not a chat subscription login.
+  A Claude Pro/Max or ChatGPT Plus subscription cannot be used here at all
+- Check the account has credit or an active free tier
+- Re-copy the key; a trailing space is enough to break it
+- Use **Test** on the provider — it validates the key without spending tokens
+
+### "Could not reach the provider"
+
+Symptoms: network error on Test
+
+Solutions:
+- Check the base URL, including whether it needs `/v1` on the end
+- For a local model, check the phone and the computer are on the same network
+  and use the computer's LAN address, not `localhost`
+- Check the model server is actually listening on that port
+
+### No models in the list
+
+Symptoms: "Load models from provider" returns nothing
+
+Solutions:
+- The key may be valid but have no model access yet — check the provider's console
+- Type the model name by hand instead; the list is a convenience, not a requirement
+
+### The assistant only talks, never acts
+
+Symptoms: it answers questions but never offers to send or join
+
+Solutions:
+- The model may not support tool calling. Try another model from the same
+  provider — reasoning-focused models often do not support it
+- Scripting AI and script generation still work, since they need no tools
+
+### The assistant keeps asking permission for everything
+
+This is intended for anything that changes something — sending, joining,
+leaving. Reading is never asked about.
+
+For MCP tools specifically, every remote tool asks by default. If you trust a
+server, turn on **Trust this server** on its entry and the app will honour the
+server's own read-only marks.
+
+### My MCP client cannot connect to the app
+
+Symptoms: connection refused, or nothing listed
+
+Solutions:
+- The app's MCP server is off by default. Settings > AI > Let other agents use this app
+- To reach it from another machine, also turn on **Reachable from the network**
+  and use the phone's IP, not `127.0.0.1`
+- Use the full path: `http://<address>:8765/mcp`
+- Send the access token shown in the app as a bearer token
+- Both phone and computer must be on the same network
+
+### The remote assistant can read but not send
+
+That is the default. Turn on **Allow actions** in the same section. Note that
+the switch is locked while the server is running — stop it, flip it, start again.
+
+### Can I run an MCP server on the phone itself?
+
+Yes, over HTTP. Run it in Termux and add it with the address
+`http://127.0.0.1:<port>`. The stdio transport, where the client launches the
+server as a program, is not available — an Android phone has no `npx` or
+`python` and cannot run programs from app storage.
+
+### I don't want AI at all
+
+Nothing runs unless you configure a provider. The script editor's
+**Generate with AI** button only appears once one exists. The master
+**Enable AI** switch at the top of Settings > AI stops everything immediately.
+
 ## Still Need Help?
 
 ### Get Support

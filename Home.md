@@ -25,6 +25,10 @@ Welcome to the AndroidIRCX user wiki. This wiki focuses on how to use the app.
 - [DCC and File Transfers](DCC-and-File-Transfers) - Direct client connections
 - [Security and Encryption](Security-and-Encryption) - Secure chats and encryption
 
+### AI
+- [AI](AI) - Use your own AI key or a local model, in scripts and as an assistant
+- [MCP](MCP) - Give the assistant tools from elsewhere, or let another assistant use your IRC
+
 ### Advanced Features
 - [SASL EXTERNAL Certificates](SASL-EXTERNAL-Certificates) - Certificate authentication
 - [Commands and Scripting](Commands-and-Scripting) - Slash commands, aliases, and scripts
@@ -39,3 +43,5 @@ Welcome to the AndroidIRCX user wiki. This wiki focuses on how to use the app.
 ## About the app
 
 AndroidIRCX is a modern IRC client for Android and iOS built with React Native. It supports multi-network connections, IRCv3 features, secure connections, and end-to-end encryption for DMs and channels.
+
+AI features are optional and bring-your-own-key: the app ships no model and no AI subscription. You supply a provider key, or point it at a model running on your own network. See [AI](AI).

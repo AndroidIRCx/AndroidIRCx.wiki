@@ -233,3 +233,12 @@ With a hardware keyboard (Android):
 - `Ctrl+N` - Add channel / network
 - `Ctrl+S` - Open settings
 - `Ctrl+Shift+K` - Activate kill switch (panic)
+
+## AI
+
+Optional, and bring-your-own-key: the app ships no model and sells no AI
+subscription. Add a provider key or point it at a model on your own network,
+and you get AI in scripts, script generation from a description, an assistant
+that knows your session, and MCP in both directions.
+
+See [AI](AI) and [MCP](MCP).

@@ -120,6 +120,85 @@ and the script references it by name. There are two ways:
 3. In your script, call `api.playSound` with that event's name, e.g.
    `api.playSound('mention')`. It plays the custom file you assigned.
 
+### History
+
+- `api.searchHistory(filter)` - search stored messages.
+- `api.getRecentMessages(channel, limit?, networkId?)` - the last messages of a
+  channel, oldest first (default 50, maximum 200). Use this for "what was just
+  said"; `searchHistory` is for finding something specific.
+
+### AI
+
+Set a provider up first in **Settings → AI → AI Providers**. You need your own
+API key, or a model server on your own network — see [AI](AI). A Claude Pro or
+ChatGPT Plus subscription does **not** work.
+
+- `await api.ai.ask(prompt, options?)` - ask the model one question. Resolves
+  to the answer text, or **`null`** if the call could not be made. It never
+  throws, so a hook without a `try/catch` cannot break; the reason is written
+  to the script log instead.
+- `await api.ai.chat(messages, options?)` - multi-turn version. `messages` is
+  `[{ role: 'user' | 'assistant' | 'system', content }]`.
+- `await api.ai.isAvailable()` - check before asking.
+- `await api.ai.listProviders()` - returns `[{ id, name, model }]`. A script can
+  never read an API key.
+
+`options`: `{ provider, maxTokens, system, channel, network }`.
+
+Naming `channel` matters. It tells the app the text came from that channel, and
+the call is refused unless the user enabled AI for it. Leave it out only when
+the prompt carries nothing but the user's own words.
+
+```js
+module.exports = {
+  onConnect: () => {
+    api.registerCommand('explain', async (args, ctx) => {
+      const question = args.join(' ');
+      if (!question) return;
+      const answer = await api.ai.ask(question, {
+        system: 'Answer in one short line, plain text.',
+        maxTokens: 200,
+      });
+      if (!answer) return;          // the log says why
+      api.sendMessage(ctx.channel, answer.substring(0, 400), ctx.networkId);
+    });
+  },
+};
+```
+
+#### Limits per script
+
+One call every 5 seconds, 100 per day, 2 at a time, and 8000 characters per
+prompt. Hitting one writes a warning to the script log rather than failing
+loudly — these exist so a script with a bug cannot flood a channel or spend
+your provider credit.
+
+#### Three rules that will bite you
+
+1. **`onRaw` and `onCommand` must return immediately.** They cannot `await` an
+   AI answer. Return first, then send the answer with `api.sendMessage` when it
+   arrives.
+2. **Never pass an AI answer to `api.sendCommand`.** Channel text reaches the
+   prompt, so anyone present can try to steer the reply; an injected
+   "reply with /kick someone" would become a real kick. Send AI text as a
+   message or a notice.
+3. **A script that answers inside `onMessage` must ignore its own output** —
+   check `msg.from` against `api.userNick`, or tag the text it sends. Two such
+   scripts in one channel will otherwise answer each other forever.
+
+### Writing a script with AI
+
+In the script editor, **Generate with AI** turns a description into code:
+
+> greet people who join #chat, but only once per nick per day
+
+The result is shown for you to review, with its lint result, and is **never
+saved or enabled by itself**. The button only appears once you have an AI
+provider configured.
+
+The reference the model gets is generated from the app's own hook and API
+lists, so it cannot invent a method that does not exist.
+
 ## Hooks
 
 ### Connection Events
@@ -324,6 +403,25 @@ module.exports = {
 };
 ```
 
+## Built-in AI scripts
+
+Five examples ship with the app, all **disabled** until you enable them. They
+need an AI provider configured first.
+
+| Script | What it does |
+|---|---|
+| `AI: /ai command` | `/ai <question>` — answers **in the channel** |
+| `AI: /summarize catch-up` | `/summarize [count]` — summarizes the channel, sends it to you as a notice |
+| `AI: translate a channel` | `/tr on\|off` per channel; translations arrive as notices |
+| `AI: suggest a reply on highlight` | Drafts a reply when you are mentioned. Only suggests — never sends |
+| `AI: moderation assist` | Flags possibly abusive messages to you privately. Never kicks or bans |
+
+Only `/ai` speaks in the channel. The rest answer you privately, which is both
+the right default for personal tools and the reason they cannot hear their own
+output and loop.
+
+Read them in the script repository — they are written to be copied.
+
 ## Tips
 
 - Scripts are disabled by default; enable each one.
@@ -349,6 +447,8 @@ module.exports = {
 
 ## Related
 
+- [AI](AI)
+- [MCP](MCP)
 - [Commands and Scripting](Commands-and-Scripting)
 - [App Features](App-Features)
 - [Advanced Settings](Advanced-Settings)
