@@ -21,7 +21,7 @@ They are independent. Turn on either, both, or neither.
 
 **Settings > AI > Connect to MCP servers**
 
-Add a server with a name, its URL, and a token if it needs one. The app connects, asks what tools it has, and adds them to the assistant.
+Tap **Add MCP server** and fill in the name, the address, and a token if it needs one. The app connects, asks what tools it has, and adds them to the assistant. Added servers are listed the same way your AI providers are, each with its own switches.
 
 From then on, the assistant can use those tools in the same conversation where it reads your channels. That is the point: a question like
 
@@ -68,18 +68,26 @@ This is the direction people underestimate. Your phone stops being a thing you r
 
 ### How to connect
 
-1. Turn the server on in the app. Note the address and the token.
-2. If the assistant is on another machine, also turn on **Reachable from the network** and use the phone's IP instead of `127.0.0.1`.
-3. In your MCP client, add a server of type **Streamable HTTP** pointing at `http://<address>:8765/mcp` (8765 is the default port; the app shows the address it is actually using), with the token as a bearer token.
+1. Choose who can reach it (below), then turn the server on.
+2. The app shows the **full URL and the token**, filled in with this phone's real address. Copy them; there is no IP to go and look up.
+3. In your MCP client, add a server of type **Streamable HTTP** pointing at that URL, with the token as a bearer token.
 4. The client should list the app's tools: channels, users, history search, and — if you allowed it — sending, joining and leaving.
 
 ### The two switches that matter
 
 **Allow actions — off by default.** With it off, a connecting assistant can *look* but not send, join or leave. Those tools are not merely refused; they are never offered, so the assistant does not know they exist. Nobody is watching a remote assistant the way you watch one on your own screen, which is why this is stricter than the in-app assistant.
 
-**Reachable from the network — off by default.** With it off, the server listens only to the phone itself. Turning it on exposes your IRC session to every network you join, including cafe and airport Wi-Fi. Use it on your home network, and turn it off after.
+**Who can reach it — three choices, not a switch.**
 
-Both switches are locked while the server is running, so what is running is always what you agreed to. A fresh access token is generated every time you start it.
+| | What it means | Use it when |
+|---|---|---|
+| **Only this phone** | Binds `127.0.0.1`. Nothing off the phone can connect. | The client is on the phone, e.g. in Termux. This is the default. |
+| **My network** | Binds this phone's own address on the network it is attached to. One interface, so mobile data, USB tethering and a VPN are left out. | The client is your computer on the same Wi-Fi. |
+| **Every connection** | Binds `0.0.0.0`. Every interface the phone has. | The address changes, or the connection arrives over something other than Wi-Fi. |
+
+**Every connection** is the one to be deliberate about: it puts your IRC session on every network you join, including cafe and airport Wi-Fi. Turn it off when you are done.
+
+Both the switch and the choice are **remembered** between visits, and both are locked while the server is running, so what is listening is always what you agreed to. A fresh access token is generated every time you start it.
 
 ---
 

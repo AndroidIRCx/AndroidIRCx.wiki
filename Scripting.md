@@ -38,6 +38,7 @@ module.exports = {
 - `api.log(text)` - log to script log buffer
 - `api.sendMessage(channel, text, networkId?)`
 - `api.sendCommand(command, networkId?)`
+- `api.echo(target, text, networkId?)` - print a line into a tab, **locally**
 - `api.sendNotice(target, text, networkId?)`
 - `api.sendCTCP(target, type, params?, networkId?)`
 - `api.getChannelUsers(channel, networkId?)` - returns `string[]`
@@ -48,6 +49,188 @@ module.exports = {
 - `api.isConnected(networkId?)` - check connection
 - `api.userNick` - current nick
 - `api.getConfig()` - script config JSON
+
+### Storage you can iterate
+
+```js
+await api.setStorage('seen:' + nick, Date.now());
+
+const keys = await api.listStorage('seen:');   // ['seen:alice', 'seen:bob']
+for (const key of keys) {
+  const when = await api.getStorage(key);
+}
+
+await api.clearStorage('seen:');               // returns how many went
+```
+
+`listStorage` is the one that makes the rest usable. Without it you can write
+a value per nick but never count, iterate or clean them up — which used to
+mean keeping a second key holding an index of the first and keeping the two in
+step by hand. It is mIRC's `$hget(table, N).item`.
+
+Each script sees only its own keys.
+
+### Asking the user
+
+```js
+if (await api.confirm('Kick everyone who is idle?')) { ... }
+
+const pick = await api.ask('Which channel?', ['#chat', '#dev', '#help']);
+```
+
+`confirm` resolves **false** when dismissed and `ask` resolves **null**, so
+neither can leave a script waiting forever.
+
+Buttons rather than a text box: Android's alert has no text field, and a
+free-text modal is a screen rather than an API. Three choices is what the
+dialog holds.
+
+### Formatting
+
+```js
+api.sendMessage(chan, api.bold('careful') + ' ' + api.colour('red', 4));
+if (api.strip(msg.text).includes('help')) { ... }
+```
+
+`bold`, `italic`, `underline`, `colour(text, fg, bg?)` and `strip`.
+
+`strip` is the one to remember: the moment you want to match on what somebody
+said, their colour codes are in the way.
+
+### Cleaning up
+
+```js
+module.exports = {
+  onUnload: () => api.log('goodbye'),
+};
+```
+
+Runs when the script is switched off or replaced. Commands, menu items and
+timers are cleared for you either way — this is for what only your script
+knows about. It must return synchronously; nothing waits for a promise from a
+script on its way out, and a hook that throws does not stop it being disabled.
+
+### Who you share channels with
+
+```js
+const both = api.getSharedChannels(nick);
+```
+
+mIRC's `$comchan`. Doing it by hand means calling `getChannelUsers` for every
+channel and intersecting, which gets slower with every channel you join.
+
+### Bans, the way the app builds them
+
+```js
+const mask = await api.banMask(nick);        // *!*@some.host
+api.mode(channel, '+b ' + mask);
+```
+
+mIRC's `$mask()`. Building one by hand means string surgery on hostmasks and
+getting IP addresses subtly wrong — this uses the same code as the app's own
+ban dialog, including replacing the last octet of an IPv4 host.
+
+Pass a type to override the default: `api.getBanTypes()` returns the same set
+the app offers. It resolves **null** when nothing is known about the nick yet,
+because a WHOIS has to have happened for there to be a host to build from, and
+guessing would ban the wrong people.
+
+### Saved channels
+
+```js
+if (!api.isFavorite(channel)) await api.addFavorite(channel);
+await api.setAutoJoin(channel, true);
+```
+
+`getFavorites`, `isFavorite`, `addFavorite`, `removeFavorite`,
+`getAutoJoinChannels`, `setAutoJoin`.
+
+### The channel list
+
+```js
+const found = await api.getChannelList('linux');
+```
+
+Reads the list this client **already has** and never runs `/LIST`. That is
+deliberate: `/LIST` on a large network is thousands of lines and some servers
+throttle or disconnect over it, so a script cannot set one off just by asking
+a question. Use the channel browser to fetch one.
+
+An empty array means "I do not have a list", not "there are no channels".
+
+### Reactions, away, activity, flood log
+
+```js
+await api.react(msg.msgid, '👍');     // toggles
+api.getReactions(msg.msgid);
+
+api.isAnyAway();
+api.getUserActivity(nick);                 // undefined if nothing recorded
+await api.getSpamLog(20);                  // newest last, capped
+```
+
+Reactions need a message id, which hooks give you as `msg.msgid`. The flood
+log is capped rather than handed over whole — it is a file that grows for as
+long as the app has been used.
+
+### Talking to your own user
+
+Three different things, and picking the wrong one is the usual mistake.
+
+| | What it does | Who sees it |
+|---|---|---|
+| `api.echo(target, text)` | Puts a line in that tab | Only you |
+| `api.sendNotice(target, text)` | Sends a real IRC NOTICE | Whoever you addressed |
+| `api.log(text)` | Writes to the script log | Only you, in Settings |
+
+**Prefer `echo`.** It is mIRC's `/echo`: nothing is sent, nothing is rate
+limited, and no server sees it. `sendNotice` is real traffic that goes out and
+comes back, some networks throttle it, and a few echo it to other people.
+
+Use `log` for things you only want while debugging.
+
+### Notifications, the clipboard and the composer
+
+```js
+api.notify('Someone mentioned you', msg.text);   // system notification
+api.copyToClipboard(text);
+api.setInput('how about this instead?');         // puts it in the box
+```
+
+`api.notify` is capped at one a second, so a hook that fires on every channel
+line cannot bury your notification shade.
+
+`api.setInput` **does not send**. It puts text in the composer for you to read,
+change and send yourself - which is the whole point when a model wrote it.
+
+### Showing that something is happening
+
+```js
+api.aiStatus(channel, 'working', { text: 'summarising', networkId });
+// ... later
+api.aiStatus(channel, 'failed', { text: 'could not reach the provider',
+                                  retry: '/summarize 50', networkId });
+api.aiStatus(channel, 'done', { networkId });
+```
+
+Drives the strip above the composer - the same place the typing indicator
+uses. `retry` becomes a **Retry** button that runs that command again.
+
+Worth doing for anything slow. A script that thinks for ten seconds and says
+nothing is indistinguishable from one that is broken.
+
+### Fetching a page
+
+```js
+const text = await api.http('https://github.com/AndroidIRCx/AndroidIRCx/wiki');
+```
+
+Returns the page as text, or `null`. It uses the **same allowlist as the
+assistant** - Settings > AI > Sites the assistant may read - so there is one
+list of sites to reason about rather than two. Private addresses are refused
+whatever the list says.
+
+A refusal is written to the script log with the reason.
 
 ### Custom Commands and Menu Items
 
@@ -444,6 +627,22 @@ Read them in the script repository — they are written to be copied.
 3. Open `Scripts (Scripting Time & No-Ads)`.
 4. Add/edit scripts and enable them.
 5. Use `Script Logs` to inspect output and errors.
+
+## The editor
+
+The script editor is a small IDE rather than a plain text box.
+
+**Autocomplete.** Type `api.` and it lists what exists. Each suggestion shows its **signature and a one-line description**, not just a name, so you can tell that `userNick` is a value rather than a call, that `setTimer` wants `(name, delayMs, repeat?)`, and which methods are `async` and must be awaited. `api.ai.` offers its own set. Tab accepts the first suggestion.
+
+That vocabulary is generated from the app's own API list, which is also what the AI generator is given — the two cannot disagree about what exists.
+
+**Highlight.** The switch above the code turns on syntax colouring. It colours the app's own hooks and `api.*` calls, not just plain JavaScript.
+
+**Lint** checks the code compiles, without running it. **Save** stores it; a script only runs once you also enable it in the list.
+
+**AI** writes or changes the script — see [AI](AI).
+
+The editor scrolls, so the buttons stay reachable in landscape, and they sit pinned below the code rather than at the end of the page.
 
 ## Related
 
