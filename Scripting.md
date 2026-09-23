@@ -50,6 +50,34 @@ module.exports = {
 - `api.userNick` - current nick
 - `api.getConfig()` - script config JSON
 
+### Watching the wire, and respecting the theme
+
+```js
+module.exports = {
+  onRaw: (line, direction) => {
+    if (direction === 'in' && / 352 /.test(line)) api.log(line);
+  },
+};
+```
+
+`onRaw` sees **every raw line in both directions**, after it has been written
+or read. Anything it returns is ignored.
+
+That is deliberate. A script able to swallow raw protocol would only have to
+drop a `PONG` or a `CAP END` to hang its own connection, with nothing to show
+why. To stop something going out, use `onCommand`, which runs before the line
+is built.
+
+```js
+const theme = api.getTheme();   // { name, isDark, colors }
+const warn = theme.isDark ? 8 : 4;
+api.echo(chan, api.colour('careful', warn));
+```
+
+`getTheme` gives the **colours**, not just light-or-dark. Read it before
+choosing your own: a script with a hardcoded palette clashes with every theme
+the user might be on.
+
 ### Storage you can iterate
 
 ```js
@@ -410,7 +438,7 @@ lists, so it cannot invent a method that does not exist.
 
 ### Other Events
 
-- `onRaw(line, direction, msg?)` - raw IRC line (`in`/`out`)
+- `onRaw(line, direction, msg)` - every wire line, in and out. **Observes only**
 - `onCommand(text, ctx)` - outgoing command
 - `onTimer(name)` - timer fired
 
