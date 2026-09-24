@@ -656,6 +656,106 @@ Read them in the script repository — they are written to be copied.
 4. Add/edit scripts and enable them.
 5. Use `Script Logs` to inspect output and errors.
 
+## Knowing who is who
+
+Asking the server who someone is costs a round trip and, done per message, gets
+you throttled. The app already keeps what it has seen, so ask it instead.
+
+```js
+const who = api.users.get('fred');
+who.host;        // as last observed
+who.account;     // null means the server said "logged out"
+who.channels;    // channels you share
+who.provenance;  // where each fact came from: whois beats a NAMES line
+```
+
+`api.users.find(mask, filters)` searches by hostmask, `api.users.onChannel()`
+lists a channel with each member's modes, and `api.users.matchesMask()` does
+IRC wildcards so you do not have to.
+
+**Match on the account, not the nick.** A nick is free to take the moment its
+owner disconnects. This is why the built-in Auto-Op keys on the account the
+network verified, and why an auto-op keyed on a nick hands operator status to
+whoever gets there first.
+
+`api.channelState.get()` gives you a channel's topic, who set it and when, and
+its modes. `api.channelState.getList(channel, 'ban')` gives the cached ban,
+exception, invite or quiet list — and `status` is `unknown` until it has been
+fetched, which is **not** the same as the list being empty.
+
+`api.server.get()` and `api.server.token()` expose what the server said about
+itself, including ISUPPORT tokens this app has never heard of, so a script on a
+new network does not have to wait for an app release.
+
+## Storing things
+
+```js
+const seen = api.store.table('seen');
+await seen.set('fred', Date.now(), 7 * 24 * 3600_000);   // with a TTL
+await seen.increment('messages');                        // atomic
+await seen.compareAndSet('lock', null, 'mine');
+seen.query({ prefix: 'user:', limit: 20 });
+```
+
+**Use `increment` rather than reading, adding one and writing back.** That is
+not atomic across an `await`: two messages arriving together both read the same
+number and one of them is lost.
+
+Every write answers `{ ok, reason? }` rather than throwing, so a full quota is
+something your script can handle.
+
+**Files** live in a directory of your own, named with relative paths only:
+
+```js
+await api.files.write('notes/today.txt', text);
+const read = await api.files.read('notes/today.txt');
+api.parse.lines(read.value);   // also parse.json, parse.csv, parse.ini
+```
+
+Writes are atomic — an interrupted one leaves the previous file rather than
+half of the new one — and every parser is total, so a hand-edited file costs you
+a line rather than the whole script.
+
+**Secrets** go to the device Keychain with `api.secrets`, are excluded from
+every backup and export, and cannot be enumerated: `keys()` returns names only.
+
+## Talking to other scripts
+
+`api.signal(name, payload, target?)` and the `onSignal` hook. Without a target
+it broadcasts to every other script; **a broadcast never comes back to you**,
+because a script handling its own broadcast is the first half of every loop
+anyone writes. Depth and rate are bounded, so a chain that keeps answering
+itself stops instead of freezing the app.
+
+## Your own commands
+
+```js
+api.registerCommand('greet', (args, ctx) => {
+  api.sendMessage(ctx.channel, 'Hello ' + args[0]);
+}, 'Greets someone by name');
+```
+
+The third argument is a description, and it is worth writing: commands you
+register appear in autocomplete the moment somebody types `/` and the first
+letters, with that description beside them.
+
+## What a script cannot do
+
+Worth knowing before you write something that quietly does not work:
+
+- **`fetch` and the global object are not available.** `api.http` is your
+  network, and it goes through the same allowed-site list the assistant uses.
+  Private addresses are refused whatever the list says.
+- **Sending is rate-limited** — a generous burst, then ten lines a second. It is
+  set to be invisible to anything reasonable and fatal to a runaway loop, which
+  would otherwise get you banned by your own client.
+- **A hook that blocks the app for seconds** three times gets the script
+  disabled. A synchronous loop cannot be interrupted, so the protection is
+  making it not happen again rather than stopping the first one.
+- **`onRaw` observes, it does not rewrite.** Rewriting outgoing protocol is an
+  addon capability with its own permission; see
+  [Addon Platform](Addon-Platform).
+
 ## The editor
 
 The script editor is a small IDE rather than a plain text box.
@@ -678,4 +778,5 @@ The editor scrolls, so the buttons stay reachable in landscape, and they sit pin
 - [MCP](MCP)
 - [Commands and Scripting](Commands-and-Scripting)
 - [App Features](App-Features)
+- [Addon Platform](Addon-Platform)
 - [Advanced Settings](Advanced-Settings)
