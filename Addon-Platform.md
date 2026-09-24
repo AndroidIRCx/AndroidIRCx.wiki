@@ -4,10 +4,11 @@ AndroidIRCX add-ons are JavaScript, packaged as a signed `.ircx-addon` file,
 running inside a permission model. This page is the author's reference: what a
 package contains, what it may ask for, and what the app refuses to let it do.
 
-> **Status.** The platform is built and unit-tested, but **imported packages
-> cannot execute yet** — the native runtime has not been through a device
-> build. Everything described here is reachable today from the in-app **script
-> editor**, which uses the same API.
+> **Status (1.10.0).** The platform is built and unit-tested, and the native
+> runtime now compiles into the release build — but **imported packages have
+> not been run on a device yet**, so treat importing as unproven until a
+> release says otherwise. Everything described here is reachable today from the
+> in-app **script editor**, which uses the same API.
 
 ---
 

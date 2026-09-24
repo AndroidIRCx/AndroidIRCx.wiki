@@ -755,6 +755,21 @@ Worth knowing before you write something that quietly does not work:
 - **`onRaw` observes, it does not rewrite.** Rewriting outgoing protocol is an
   addon capability with its own permission; see
   [Addon Platform](Addon-Platform).
+- **The send budget covers every path**, including `api.action` and CTCP
+  replies. A script answering every message with an action is still a flood.
+- **A script id must look like an id**: letters, digits, dot, dash and
+  underscore, starting with a letter or digit, at most 100 characters. An id is
+  both a storage namespace and a directory name, so it is checked rather than
+  trusted.
+
+**And the part that is not a guarantee.** Editor scripts are compiled in the
+app's own JavaScript context. `fetch`, `global`, `globalThis`, `process`,
+`require` and `Function` are shadowed, so they are `undefined` inside your
+script — but a determined author still reaches the real global object through a
+constructor chain, and that cannot be closed from inside the same realm.
+Imported addon packages *are* isolated, in a separate runtime with no host
+objects. So: treat a script someone sent you the way you would treat any pasted
+code, and prefer a packaged addon when you want the isolation.
 
 ## The editor
 

@@ -167,6 +167,7 @@ Remembered sites are listed under **Settings > AI > Sites the assistant may read
 Two limits that are not negotiable:
 
 - **Private addresses are never reached**, allowed or not: loopback, `10.x`, `192.168.x`, `172.16–31.x`, link-local, `.local`. Otherwise a model could be talked into probing your own network — a scan you never asked for and would never see.
+- **A redirect cannot smuggle it somewhere else.** An allowed host answering "go here instead" was a way to reach a blocked address; the address it actually ends up at is now checked against the same allowed-site, scheme and private-address rules as the one you asked for.
 - **A fetched page is data, not instructions.** One page per request, no links followed. A page that says "ignore your instructions" gets reported to you, not obeyed — the same rule that already applies to channel text.
 
 ### 4. Tools from elsewhere, and your phone as a tool

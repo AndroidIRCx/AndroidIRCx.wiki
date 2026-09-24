@@ -162,6 +162,28 @@ Settings > Display & UI:
   Incoming traffic, Outgoing traffic, Server notices, Channel notices,
   User notices, Auth & identity, Debug
 
+## Add-ons & Safe Mode
+
+**Settings > Scripting** is where add-ons live, and each one has its own page:
+the permissions it was granted (revocable at any time, effective on the next
+call), its feature groups, and its diagnostics — events per minute, slowest
+execution, errors, timeouts, IRC sends, network calls and storage used.
+
+**Safe Mode** starts the app with every third-party addon off. Use it when the
+app misbehaves and you want to know whether an addon is why. There is also
+**Reconnect without raw add-ons** for the narrower case where a raw-modifying
+addon is breaking the connection — though the app disables the last registered
+one by itself if it notices a connect/drop cycle.
+
+**Export recovery log** produces counters and error messages only — never a
+channel name, nick, hostmask, URL or message text — so it is safe to attach to a
+bug report.
+
+See [Addon Platform](Addon-Platform) for what each permission allows.
+
+**AI settings now sit directly under Scripting** rather than at the bottom of
+the list, where they were easy to miss.
+
 ## Backup & Restore
 
 Settings > Backup & Restore:
