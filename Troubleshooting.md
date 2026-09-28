@@ -317,14 +317,41 @@ For MCP tools specifically, every remote tool asks by default. If you trust a
 server, turn on **Trust this server** on its entry and the app will honour the
 server's own read-only marks.
 
+### The assistant reports no tools from my MCP server
+
+Symptoms: the server is listed and switched on, but the assistant says it has
+no tools, and nothing on screen says why
+
+Solution (1.10.1 and later): open the server's entry and tap **Test**. It
+connects immediately and reports either the number of tools or the reason it
+failed. A server that does
+not answer is skipped rather than treated as an error, so until you test it,
+"cannot connect" and "offers nothing" look the same.
+
+What it usually turns out to be:
+- **`https://` where the server is plain `http`.** A server on your phone or
+  your network almost never has a TLS certificate. Remove the entry and add it
+  again with `http://`; the address cannot be edited in place
+- **The wrong path.** Keep the path the server actually serves, usually `/sse`
+  or `/mcp`. Opening the address in the phone's browser tells you: a line
+  starting `event: endpoint` means `/sse`
+- **The server is not running**, or is listening on a different port
+- **It wants a token** and the entry has none
+
+You do not need to know which transport your server speaks. Since 1.10.1 the
+app tries both network transports and uses whichever answers. On 1.10.0 and
+earlier only Streamable HTTP was tried, so a server serving `/sse` never
+connected and looked exactly like a server with no tools.
+
 ### My MCP client cannot connect to the app
 
 Symptoms: connection refused, or nothing listed
 
 Solutions:
 - The app's MCP server is off by default. Settings > AI > Let other agents use this app
-- To reach it from another machine, also turn on **Reachable from the network**
-  and use the phone's IP, not `127.0.0.1`
+- To reach it from another machine, set **Who can reach it** to *My network*
+  (or *Every connection*) and use the phone's address, not `127.0.0.1`. The
+  app shows the full address once the server is running
 - Use the full path: `http://<address>:8765/mcp`
 - Send the access token shown in the app as a bearer token
 - Both phone and computer must be on the same network

@@ -35,9 +35,47 @@ needs both your IRC history and your notes, and neither alone can answer it.
 - **Services you use.** Many tools publish an MCP endpoint now.
 - **Anything you can script.** If you can write an MCP server, your assistant can use it, and you did not have to modify AndroidIRCX to do it.
 
+### The address
+
+Use the address exactly as the server serves it, including the path. Two things
+catch people out:
+
+- **`http://`, not `https://`, for a server on your own phone or network.** A
+  local server almost never has a TLS certificate, and asking for `https` of a
+  plain `http` port fails before anything else is tried.
+- **Keep the path.** A server that serves the older transport usually lives at
+  `/sse`; one serving Streamable HTTP usually lives at `/mcp`. If you are not
+  sure, open the address in the phone's browser: if you see a line starting
+  `event: endpoint`, it is the `/sse` kind, and either way the app works it out
+  for itself.
+
+### The assistant says it has no tools
+
+*The Test button is new in 1.10.1. On 1.10.0 a server that could not be reached
+said nothing at all, and only a server speaking the newer Streamable HTTP
+transport connected in the first place.*
+
+Open the server's entry and tap **Test**. It connects there and then and tells
+you what it found: the number of tools, or the reason it failed. A server that
+does not answer is skipped when the assistant gathers its tools, so without
+this the two cases look identical.
+
+The usual causes, in the order worth checking: `https://` where the server is
+plain `http`, the wrong path, the server not running, or a token it wants and
+did not get.
+
 ### How tool names work
 
 Tools from a server are shown to the model as `mcp__<server name>__<tool name>`. The prefix is not decoration: a remote server has no idea what the app's own tools are called, and without it a server offering a tool called `send_message` would silently hijack your IRC send.
+
+A model provider only accepts letters, digits, `_` and `-` in a tool name, and
+at most 64 characters. Since 1.10.1 you do not have to think about that:
+anything else in the name you gave the server becomes `_`, and a name too long
+to fit is shortened on the server half, so the tool half stays readable. Two
+servers whose names differ only in punctuation get separate names rather than
+one quietly replacing the other. Before 1.10.1 the name went to the provider as
+typed, so a server called "Mem Palace" made it reject every request, including
+the app's own tools.
 
 ### Safety
 
@@ -105,7 +143,15 @@ Use this for public MCP endpoints. Use Direction 1 for anything on your own netw
 
 ## Limits, and why
 
-**Remote servers only.** MCP has two transports: stdio, where the client launches the server as a program on the same machine, and Streamable HTTP over the network. AndroidIRCX supports HTTP.
+**Remote servers only.** MCP has three transports: stdio, where the client
+launches the server as a program on the same machine, and two over the network
+— Streamable HTTP, which is the current one, and the older HTTP+SSE pair of a
+`GET /sse` stream with a `POST` for each message. **Since 1.10.1 AndroidIRCX
+speaks both network transports** and works out which one a server wants, so a
+server built with the Python or TypeScript SDK, which still serve the older one
+by default, connects without you configuring anything. Up to 1.10.0 only
+Streamable HTTP was tried, and a server serving `/sse` looked to the app like a
+server with no tools.
 
 stdio is not available to you, for a practical reason rather than a technical ban: a typical MCP server is started with `npx` or `python`, and an Android phone has neither. Android also refuses to run programs downloaded into an app's own storage, so the app cannot install one for you.
 
