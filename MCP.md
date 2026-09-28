@@ -42,7 +42,10 @@ catch people out:
 
 - **`http://`, not `https://`, for a server on your own phone or network.** A
   local server almost never has a TLS certificate, and asking for `https` of a
-  plain `http` port fails before anything else is tried.
+  plain `http` port fails before anything else is tried. Up to 1.10.0 a
+  published build refused plain `http` to any address at all, including
+  `127.0.0.1`, and said so: *CLEARTEXT communication to 127.0.0.1 not permitted
+  by network security policy*. If you see that, the build is too old.
 - **Keep the path.** A server that serves the older transport usually lives at
   `/sse`; one serving Streamable HTTP usually lives at `/mcp`. If you are not
   sure, open the address in the phone's browser: if you see a line starting
@@ -51,9 +54,9 @@ catch people out:
 
 ### The assistant says it has no tools
 
-*The Test button is new in 1.10.1. On 1.10.0 a server that could not be reached
-said nothing at all, and only a server speaking the newer Streamable HTTP
-transport connected in the first place.*
+*The Test button is new in 1.10.1. On 1.10.0 and earlier a server that could
+not be reached said nothing at all, and only a server speaking the newer
+Streamable HTTP transport connected in the first place.*
 
 Open the server's entry and tap **Test**. It connects there and then and tells
 you what it found: the number of tools, or the reason it failed. A server that

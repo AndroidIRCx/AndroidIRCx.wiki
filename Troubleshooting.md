@@ -337,6 +337,12 @@ What it usually turns out to be:
   starting `event: endpoint` means `/sse`
 - **The server is not running**, or is listening on a different port
 - **It wants a token** and the entry has none
+- **"CLEARTEXT communication to ... not permitted by network security policy".**
+  This one is not your configuration: published builds up to 1.10.0 refused
+  plain `http` to every address, `127.0.0.1` included. Update to 1.10.1. The
+  same block also stopped a *Local / LAN* AI provider over `http` from working
+  in a published build, so if Ollama or LM Studio never answered there either,
+  this was why
 
 You do not need to know which transport your server speaks. Since 1.10.1 the
 app tries both network transports and uses whichever answers. On 1.10.0 and
