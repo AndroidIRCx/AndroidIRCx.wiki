@@ -92,7 +92,7 @@ Settings > Appearance:
 - **Font Size** - Small / Medium / Large / Specified, each with an editable px value
 - **Message Spacing** / **Message Padding** (px)
 - **Navigation Bar Offset (Android)** - adjust for 3-button navigation
-- **Show Header Search** / **Show Message Search Button** / **Show Assistant Button** - hold a floating button and drag it to move it; it stays where you leave it
+- **Show Header Search** / **Show Message Search Button** / **Show Assistant Button** (off by default; also in Settings > AI) - hold a floating button and drag it to move it; it stays where you leave it
 
 ### User List
 

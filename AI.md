@@ -107,7 +107,7 @@ The reference the model is given is built from the app's own list of hooks and A
 
 ### 3. An assistant that knows your session
 
-**Settings > AI > Assistant**, or the round assistant button floating over your messages.
+**Settings > AI > Assistant**, or the round assistant button over your messages once you turn it on.
 
 The row is disabled until a provider is ready, and says what is missing.
 
@@ -137,11 +137,11 @@ A bubble stays on screen while it is minimised. It shows what the assistant is d
 
 ### The floating buttons
 
-The message view has a round **assistant** button, next to the search button if you have that on. Tap it to open the assistant.
+The message view can show a round **assistant** button, next to the search button if you have that on. It is **off until you turn it on**: **Settings > AI > Show Assistant Button** (also under Settings > Appearance; searching settings for "assistant" finds both). Tap it to open the assistant.
 
 Both can be moved: **hold one until it grows a little, then drag it** wherever it suits you. Each remembers its own spot, and neither can be dragged off the screen. A quick tap is a press; a swipe that starts on a button scrolls as usual and moves nothing.
 
-Turn the assistant button off in **Settings > Appearance > Show Assistant Button**. It is hidden anyway while AI is switched off.
+It stays hidden while AI is switched off, whatever the switch says.
 
 ### Long conversations and the request limit
 
