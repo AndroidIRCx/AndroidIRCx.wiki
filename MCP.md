@@ -88,6 +88,10 @@ MCP lets a server mark a tool as read-only, and the app can honour that — but 
 
 A server that is unreachable is skipped, not fatal. One dead endpoint does not cost you every other tool.
 
+**Addresses.** A server on the internet needs `https`; plain `http` is accepted only for one on this phone or your local network, because it would carry the token unencrypted. A server can only ever be talked to at the address you entered: if it tries to send the connection elsewhere (the older SSE transport lets a server name where to post), the request is refused and your token never leaves for that other place. A server entry pretending to be the built-in MemPalace — the same name, a different address, say from a restored backup — gets neither its token nor its trust. And a server can hand the assistant at most 128 tools, descriptions up to a kilobyte and results up to 40,000 characters.
+
+One exception to "asks before it runs", and it is not the model's doing: when the assistant summarises a long conversation, the app saves that summary with the save tool of each memory server you have it switched on for, without a prompt. It is on by default only for servers you marked **Trust this server**; for any other it waits until you switch it on. See [Summaries kept in your own memory](AI#summaries-kept-in-your-own-memory).
+
 ---
 
 ## Direction 2: let another assistant use your IRC
@@ -123,12 +127,23 @@ This is the direction people underestimate. Your phone stops being a thing you r
 | | What it means | Use it when |
 |---|---|---|
 | **Only this phone** | Binds `127.0.0.1`. Nothing off the phone can connect. | The client is on the phone, e.g. in Termux. This is the default. |
-| **My network** | Binds this phone's own address on the network it is attached to. One interface, so mobile data, USB tethering and a VPN are left out. | The client is your computer on the same Wi-Fi. |
+| **My network** | Binds this phone's own address on its Wi-Fi (or Ethernet) network — the one the system itself says is Wi-Fi. Mobile data, USB tethering and a VPN are never chosen; with no Wi-Fi it refuses to start rather than guess. | The client is your computer on the same Wi-Fi. |
 | **Every connection** | Binds `0.0.0.0`. Every interface the phone has. | The address changes, or the connection arrives over something other than Wi-Fi. |
 
 **Every connection** is the one to be deliberate about: it puts your IRC session on every network you join, including cafe and airport Wi-Fi. Turn it off when you are done.
 
 Both the switch and the choice are **remembered** between visits, and both are locked while the server is running, so what is listening is always what you agreed to. A fresh access token is generated every time you start it.
+
+**My network** and **Every connection** are plain HTTP: anyone on the same Wi-Fi who can watch the traffic sees the token and everything the tools return. Use them on networks you trust, and prefer **Only this phone** with `adb forward` or an SSH tunnel when you can.
+
+What a connected assistant is held to, whatever it asks:
+
+- **Turning AI off stops the server**, and while AI is off every call is refused.
+- **What the in-app assistant remembers counts as a write.** Remembering and forgetting notes need **Allow actions**, like sending does.
+- **It sees only channels you opted into.** Messages with no channel (private notices, service replies) are left out, member lists are limited to opted-in channels, and ban masks — other people's hosts — are not available to it at all.
+- **Messages are messages.** Sending text that starts with `/` is refused, so it cannot run IRC commands, and a target must be one nick or one channel.
+- **Pages only from your allowed sites.** There is nobody to ask, so a site not on your list is refused.
+- **Two calls at a time, sixty a minute.** Enough for any real work, and a runaway loop cannot freeze the app.
 
 ---
 

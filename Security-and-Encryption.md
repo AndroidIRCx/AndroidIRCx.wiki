@@ -15,6 +15,12 @@ Beyond message encryption, AndroidIRCX protects the app itself. These are in **S
 - **Kill Switch** - instantly disconnect from every network in an emergency, with an option to also wipe stored data. It can be shown on the header and/or the lock screen for one-tap access.
 - **Screenshot protection** - optionally block screenshots and screen recording while the app is open.
 
+Some protections need no setting:
+
+- **`irc://` links ask first.** Any web page or app can open one. A link to a saved network now asks before connecting — it would connect with your saved password — and connects with your own nick and identity, never ones the link names. A link can name at most one channel.
+- **Link previews stay off your own network.** A preview fetches on its own for everyone who sees the message, so links to private addresses (your router, a printer, `localhost`) are shown as plain links and never fetched.
+- **Passwords you send to services stay yours.** What you type to NickServ and the other services — `IDENTIFY`, `REGISTER`, `GHOST`, `SET PASSWORD` — and `OPER` lines are hidden from addons, even ones allowed to read your conversations or rewrite outgoing lines.
+
 ## E2EE overview
 
 - DMs and channels can be encrypted end-to-end.

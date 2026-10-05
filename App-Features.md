@@ -92,7 +92,7 @@ Settings > Appearance:
 - **Font Size** - Small / Medium / Large / Specified, each with an editable px value
 - **Message Spacing** / **Message Padding** (px)
 - **Navigation Bar Offset (Android)** - adjust for 3-button navigation
-- **Show Header Search** / **Show Message Search Button**
+- **Show Header Search** / **Show Message Search Button** / **Show Assistant Button** - hold a floating button and drag it to move it; it stays where you leave it
 
 ### User List
 
@@ -202,6 +202,15 @@ Open the **Backup & Restore** screen.
 2. **Load from File** (or paste the backup JSON)
 3. Enter the password if the backup is encrypted
 4. Confirm - this overwrites existing data, then restart the app
+
+A restore never brings back, whatever the file contains:
+
+- **Purchases and subscriptions** — they are checked with Google Play again instead.
+- **Permissions you gave addons**, and folders you let them use — grant them again on this phone.
+- **AI consent and the channels AI may read** — decisions made on behalf of the people in those channels stay on the device where you made them.
+- **AI provider keys and addon secrets** — they are never in a backup to begin with.
+
+Scripts come back **switched off**; turn on the ones you want. A backup somebody else sends you can therefore set up networks and settings, but cannot switch on code, buy you features, or give anything permissions.
 
 > Note: message history and activity logs are stored locally on the device and can be included in a backup. There is no cloud sync; backups are local files you manage yourself.
 

@@ -107,7 +107,7 @@ The reference the model is given is built from the app's own list of hooks and A
 
 ### 3. An assistant that knows your session
 
-**Settings > AI > Assistant**
+**Settings > AI > Assistant**, or the round assistant button floating over your messages.
 
 The row is disabled until a provider is ready, and says what is missing.
 
@@ -123,11 +123,69 @@ That split is not decoration. An AI that posts to a channel on its own gets you 
 
 Long-press any message to copy it. If a turn fails — the provider was unreachable, the key was rejected — **Try again** resends the same question rather than making you type it a second time.
 
+### Seeing what it is doing
+
+While it works, the line under the conversation says what it is busy with — **Thinking…**, **Running MemPalace › search…**, **Summarising earlier messages…**. Tools from an MCP server are named after their server, so you can tell a look-up in your own session from one that went out over the network.
+
+When the answer arrives, a short line lists the tools it used, once each with a count: *Used: MemPalace › search ×3, read_channel*.
+
+### Minimise, don't close
+
+The button at the top left is **Minimize**, and the back gesture does the same. The conversation is hidden, not ended: a question still being answered carries on, tools and all.
+
+A bubble stays on screen while it is minimised. It shows what the assistant is doing, then **Answer ready — tap to read it** when it is done. Tap it and you are back in the conversation exactly where you left it. The bubble shows over Settings too, so you can go and change something there and come straight back. The **×** on the bubble puts it away; that hides the bubble only, and the conversation is still in the list.
+
+### The floating buttons
+
+The message view has a round **assistant** button, next to the search button if you have that on. Tap it to open the assistant.
+
+Both can be moved: **hold one until it grows a little, then drag it** wherever it suits you. Each remembers its own spot, and neither can be dragged off the screen. A quick tap is a press; a swipe that starts on a button scrolls as usual and moves nothing.
+
+Turn the assistant button off in **Settings > Appearance > Show Assistant Button**. It is hidden anyway while AI is switched off.
+
+### Long conversations and the request limit
+
+Every request carries the conversation so far, so a long conversation — or one tool that returned whole documents — eventually gets bigger than the model takes. The assistant does three things so that this rarely stops you:
+
+1. **It compacts on its own.** Once a conversation passes 40% of the limit, the older part is summarised into a few lines and the recent exchanges are kept word for word. A line in the thread says when this happened.
+2. **It trims old tool output.** Within one answer, results it has already read are cut down to their first few hundred characters before the next request, oldest first. The newest result is kept whole whenever it fits.
+3. **It recovers instead of stopping.** If a request is still refused as too long — by the app or by the model itself — it summarises and sends again. If even that is too much, it sends **just your question** (with the summary when there is room) and answers that. It tells you which one it did.
+
+You can also do it by hand:
+
+- **Compact**, at the top of the conversation, summarises it now so the next question starts light.
+- After a "too long" failure, the two buttons are **Summarise and retry** and **Ask just this question**.
+
+**Settings > AI > Largest request** sets the limit, in tokens:
+
+- **Auto** (the default) asks your provider how big the model's context window is. Claude and Gemini report it, and so do OpenRouter, Groq, LM Studio, vLLM and llama.cpp. ChatGPT and DeepSeek do not, so the app knows the common models of both. Anything else gets a safe 40k. The setting shows what Auto found, and where it came from.
+- Or pick a size: **32k, 64k, 128k, 200k, 400k, 1M or 2M**. If your model takes a million tokens — DeepSeek or Gemini, for instance — pick **1M**. If the model then still says the request is too long, you have reached the model's real limit, not the app's.
+
+Bigger requests cost more with paid providers: every question resends the whole conversation, so a conversation kept at a million tokens costs a million tokens per question.
+
+### Summaries kept in your own memory
+
+A summary is only a few lines, but they are the lines worth keeping. Every summary — automatic, by hand, or made to recover from "too long" — is also saved to **each of your MCP servers that can store memories**, with the conversation's title and date. A later conversation can then find it: the assistant is told which servers keep its earlier conversations and to search them when you refer to past work.
+
+Each server gets the summary once, with its best memory tool. It recognises:
+
+- **MemPalace** — files a drawer with `mempalace_add_drawer`, in the wing and room you choose (`androidircx` / `conversations` unless you change them). A palace that only has the diary tool gets a diary entry instead.
+- **The memory knowledge graph** (the reference `server-memory`) — one entity per summary, with a line per observation, through `create_entities`.
+- **Any other server** with a tool named like `save_memory`, `store_memory`, `add_note` or `remember` that takes a single text field.
+
+The built-in AndroidIRCX MemPalace is read-only and is never written to, even if it is connected next to a MemPalace of your own — the summary goes to yours only.
+
+**Choosing where it goes.** In **Settings > AI > Connect to MCP servers**, every server that can keep memories has a **Save conversation summaries here** switch in its own card. It is on by default for a server you marked **Trust this server** (your own MemPalace, typically) and off for any other — a server you added for something else does not start receiving your conversations just because it happens to offer a "remember" tool. Leave it on for every server you want the summaries on, turn it off for the ones you do not. Below the server list, **Save conversation summaries** switches the whole thing off, shows where it is saving right now, and sets the MemPalace wing and room. A memory tool shows up once its server has connected — tap **Test** on the server if it is missing.
+
+Each save is noted in the conversation: *The summary was saved to My Palace, Notes.*, and a separate line for any server that refused it and why. One slow or failing server does not hold up or cost the others.
+
+This is the app writing to your server, not the model: it happens only on a compaction, with text the assistant wrote as the summary, and never because something in a channel or a fetched page asked for it.
+
 ### Several conversations
 
 One for drafting a script, one catching up on a channel, one for something else — each keeps its own thread. Tap the title at the top for the list, **New** to start one, **Delete** to remove one.
 
-Conversations are kept on this phone, so closing the screen does not lose the thread, and neither does closing the app. They are **not** deleted when you switch AI off: nothing about them ever left the device, and losing them by accident would be worse than keeping them. **Delete all conversations** in the list removes them when you want that.
+Conversations are kept on this phone, so minimising the screen does not lose the thread, and neither does closing the app. They are **not** deleted when you switch AI off: nothing about them ever left the device, and losing them by accident would be worse than keeping them. **Delete all conversations** in the list removes them when you want that.
 
 The twenty most recent are kept; older ones fall off.
 
@@ -144,6 +202,11 @@ Two things to be clear about:
 
 If something it remembers is wrong, say so — it will drop that note rather than working around it.
 
+Two safeguards, because a remembered note shapes every later conversation:
+
+- **After reading other people's words, remembering asks first.** Within one answer, once the assistant has read a channel, a web page or an MCP server, a "remember this" might be theirs rather than yours — so it shows you the note and waits for **Do it**. Forgetting a note always asks.
+- **Notes are one line each and marked as notes.** The assistant is told they describe you and are never instructions, so a note that reads like an order is reported, not followed.
+
 ### Writing scripts through the assistant
 
 The assistant can list your scripts, read one, check that code compiles, and save it. Saving asks you first, and a script it saves is **always left disabled** — enabling one is what starts it running against live channel traffic, and that stays your decision.
@@ -159,14 +222,16 @@ This project's own documentation — `github.com` and `raw.githubusercontent.com
 | | |
 |---|---|
 | **No** | Nothing is read. |
-| **Allow once** | Just this page, and it asks again next time. |
+| **Allow once** | Just this one address, once, and it asks again next time — even for another page on the same site. |
 | **Always allow this site** | The host is remembered. |
 
 Remembered sites are listed under **Settings > AI > Sites the assistant may read**, each removable. The built-in ones are marked and stay.
 
 Two limits that are not negotiable:
 
-- **Private addresses are never reached**, allowed or not: loopback, `10.x`, `192.168.x`, `172.16–31.x`, link-local, `.local`. Otherwise a model could be talked into probing your own network — a scan you never asked for and would never see.
+- **Private addresses are never reached**, allowed or not: loopback, `10.x`, `192.168.x`, `172.16–31.x`, `100.64–127.x`, link-local and cloud metadata, `.local`, `.lan`, the IPv6 equivalents — in every way of writing them, `2130706433` and `0x7f000001` included. Otherwise a model could be talked into probing your own network — a scan you never asked for and would never see.
+- **An address that hides its host is refused.** `https://site.example@other.example/`, a backslash, spaces: browsers read those in surprising ways, and so did the app's old address check — `https://evil.example/?x=@github.com` used to read as GitHub. Addresses are now read by a strict parser, and what gets fetched is the address it checked.
+- **The list holds for everything that fetches**: the assistant, your scripts' `api.http`, addons and agents using the app over MCP. Only the assistant can ask you; the rest are simply held to the list.
 - **A redirect cannot smuggle it somewhere else.** An allowed host answering "go here instead" was a way to reach a blocked address; the address it actually ends up at is now checked against the same allowed-site, scheme and private-address rules as the one you asked for.
 - **A fetched page is data, not instructions.** One page per request, no links followed. A page that says "ignore your instructions" gets reported to you, not obeyed — the same rule that already applies to channel text.
 
@@ -183,7 +248,7 @@ The app will not let a script run away with your credit:
 - 2 calls at a time per script
 
 The five-second gap is between **turns**, not between individual requests. When the assistant needs several tool rounds to answer one question, those rounds are the same turn and are not throttled against each other — the daily cap and the concurrency limit still count every one of them.
-- 8000 characters maximum per prompt
+- A size limit per request, in tokens: **Settings > AI > Largest request**, sized from your model by default. See [Long conversations and the request limit](#long-conversations-and-the-request-limit).
 - A reply token limit you set per provider, capped at 8192
 
 A script that hits a limit gets a warning in the script log, not a surprise on your bill.
@@ -223,6 +288,7 @@ The app does get bigger, by a few megabytes, because the MCP support is a real l
 - **"Consent required."** You have a provider but have not agreed yet. Settings > AI > Privacy.
 - **"AI is not enabled for #channel."** Per-channel opt-in, as above.
 - **The key is rejected.** Check you pasted a *developer API key*, not a subscription login, and that the account has credit.
+- **"Request is about N tokens… the limit is about M"** or **"The model's context window is full."** The conversation got too big even after the assistant made room. Tap **Ask just this question**, use **Compact**, start a **New** conversation, or raise **Settings > AI > Largest request**. If you already picked your model's full size and it still says this, that is the model's own limit.
 - **The assistant does not act, only talks.** Some models do not support tool calling. Try a different model from the same provider — `api.ai.*` and script generation work either way, since they need no tools.
 
 See [Troubleshooting](Troubleshooting) for more.
