@@ -61,7 +61,11 @@ Settings > Connection & Network:
 Per-network submenu:
 
 - **Enable Auto-Reconnect**
-- **Rejoin Channels After Reconnect**
+- **Rejoin Channels After Reconnect** — after a dropped connection, rejoin the
+  channels you were in (also the ones joined by hand, with their keys), plus
+  favorites and auto-join. It waits until the server has accepted you. Behind a
+  ZNC with playback, the bouncer keeps you in your channels and only the missed
+  messages are played back.
 - **Smart Reconnection** — space out attempts to avoid flooding
 - **Max Reconnection Attempts** (0 = unlimited)
 - **Initial Delay (ms)** (default 1000)
@@ -102,6 +106,8 @@ Settings > Connection & Network > **Global Proxy** (routes all connections):
   (Orbot default)
 - Use SSL even over Tor (defense in depth)
 - Some networks block Tor exit nodes; SASL EXTERNAL with a client certificate helps
+- Tor and `.onion` servers get more time to connect (45 s per proxy step, 60 s in
+  total) than a direct connection (10 s)
 
 ## Channels
 

@@ -75,6 +75,30 @@ AndroidIRCX speaks IRCv3 and requests 27+ capabilities automatically. You can se
 - **WebIRC** - send a `WEBIRC` block before connecting (for gateways/bouncers that expect it).
 - **WebSocket transport** - connect over an IRCv3 WebSocket endpoint instead of raw TCP.
 
+### Replies, reactions, typing and long messages
+
+These follow the IRCv3 specifications, so they work with other IRCv3 clients
+(since 1.10.11). They need the server to support them:
+
+- **Replies and reactions** need the `message-tags` capability and message IDs
+  from the server (`msgid`). Without them, Reply and React are not offered for a
+  message: nobody else could see them. With `echo-message`, your own messages
+  get their ID from the server too, so people can reply and react to them.
+- A **reply** is sent with the `+reply` tag; replies from older clients that use
+  `+draft/reply` are understood as well.
+- A **reaction** is sent as `+reply=<message id>` plus `+draft/react=<emoji>`;
+  tapping your reaction again sends `+draft/unreact` and takes it back.
+- **Typing indicators** are a client tag that rides on `message-tags`; there is no
+  separate capability for them.
+- **Long messages** are never cut off. On servers with `draft/multiline` a long
+  message, or one with line breaks, goes as one multiline batch that other
+  multiline clients show as one message; elsewhere it is split into several
+  lines, between words, each short enough for the server to relay whole
+  (512 bytes including your `nick!user@host`, or the server's `LINELEN`). Long
+  pastes are sent a few lines at a time so the server does not disconnect you
+  for flooding. If the server refuses a multiline batch, the message is sent
+  again as plain lines.
+
 ## Common connection issues
 
 - Wrong server hostname or port.

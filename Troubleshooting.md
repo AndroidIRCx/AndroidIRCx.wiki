@@ -6,6 +6,9 @@
 
 Symptoms: Connection timeout, "Unable to connect"
 
+The error shown names the actual cause (refused port, unknown host,
+certificate problem) as soon as it happens.
+
 Solutions:
 - Check your internet connection
 - Verify server address is correct
@@ -78,6 +81,23 @@ Solutions:
 - Verify you're not banned/quieted
 - Check channel modes (+m moderated)
 - Ensure you have voice (+v) if channel is moderated
+
+### Message Cut Off for Others
+
+Symptoms: you see your whole message, others only its beginning
+
+Since 1.10.11 long messages are split (or sent as one multiline message), so
+this should not happen with text you type. A raw line (`/raw`, `/quote`, a
+script) that is too long is still shortened by the server; the app says so in
+the server tab.
+
+### No Reply or React Button
+
+Symptoms: selecting a message shows only Copy and Cancel
+
+Reply and React need IRCv3 `message-tags` and message IDs from the server.
+Check **IRCv3 Info** for `message-tags` and `echo-message`. On servers without
+them nobody else could see a reply or a reaction, so the buttons are hidden.
 
 ### Keyboard Covers Input
 

@@ -27,6 +27,9 @@ Some protections need no setting:
 - Media encryption uses the same E2EE keys as messages.
 - Users without AndroidIRCX E2EE support will see encrypted payloads.
 - The first accepted key is pinned. Changes trigger a warning.
+- Long encrypted messages are split before encryption, so every line fits on the
+  server; each piece is encrypted on its own. AndroidIRCX 1.10.11 and newer show
+  the pieces as one message again; older versions show them one by one.
 - Your identity keys are generated automatically the first time you open the app. You do not create them by hand; you only need to exchange keys with the people you chat with.
 
 ## Sharing and verifying keys

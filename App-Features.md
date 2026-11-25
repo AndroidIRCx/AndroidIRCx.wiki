@@ -229,7 +229,17 @@ Settings > Display & UI:
 
 ### Touch Actions
 
-- **Long-press a message** - open the message menu (reply, etc.)
+- **Long-press a message** - select it. With one message selected the bar
+  offers **Reply** and **React** (on servers with IRCv3 message tags and message
+  IDs, see [Connecting](Connecting)):
+  - **Reply** shows "Replying to *nick*" above the input; your next message in
+    that tab is sent as a reply. Tap **✕** to cancel. A reply in the chat shows
+    the start of the message it answers.
+  - **React** shows six quick reactions: the ones you used most recently, then
+    👍 ❤️ 😂 😮 😢 🙏. **+** opens the Android emoji picker (every emoji, with
+    categories, recently used and skin tones) for any other reaction. Reactions
+    appear under the message; tap one to add yours or take it back. A reaction is
+    one emoji or a short text of up to 32 bytes.
 - **Long-press a nick** - open the user menu
 - **Tap a link** - open it (optionally after a confirmation prompt, see **Confirm Before Opening Links**)
 
